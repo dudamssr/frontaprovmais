@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Exercícios | Aprov+</title>
+
+    <link rel="icon" type="image/png" href="./images/iconlogo.png">
+    <link rel="stylesheet" href="exercicios.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="inicio.html" class="logo-link">
+        <img src="./images/iconlogo.png" class="logo" alt="Aprov+">
+    </a>
+
+    <nav class="menu">
+
+        <a href="inicio.html" class="menu-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Início</span>
+        </a>
+
+        <a href="materias.html" class="menu-item ativo">
+            <i class="fa-solid fa-book"></i>
+            <span>Matérias</span>
+        </a>
+
+        <a href="banco.html" class="menu-item">
+            <i class="fa-solid fa-circle-question"></i>
+            <span>Banco de questões</span>
+        </a>
+
+        <a href="simulados.html" class="menu-item">
+            <i class="fa-solid fa-clipboard"></i>
+            <span>Simulados</span>
+        </a>
+
+        <a href="flashcards.html" class="menu-item">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Flashcards</span>
+        </a>
+
+        <a href="agenda.html" class="menu-item">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Agenda</span>
+        </a>
+
+        <a href="redacao.html" class="menu-item">
+            <i class="fa-solid fa-pen-nib"></i>
+            <span>Redação</span>
+        </a>
+
+        <a href="tri.html" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>TRI</span>
+        </a>
+
+        <a href="ia.html" class="menu-item menu-ia">
+            <span class="icone-ia">
+                <i class="fa-brands fa-openai"></i>
+                <b>1</b>
+            </span>
+            <span>IA</span>
+        </a>
+
+        <a href="perfil.html" class="menu-item">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>Perfil</span>
+        </a>
+
+    </nav>
+
+    <div class="usuario">
+
+        <div class="usuario-info">
+            <i class="fa-solid fa-circle-user"></i>
+
+            <div class="dados-usuario">
+                <strong id="nomeUsuario">Usuário</strong>
+                <span>Estudante</span>
+            </div>
+        </div>
+
+        <button class="botao-sair" id="botaoSair" title="Sair">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+
+    </div>
+
+</header>
+
+<main class="conteudo">
+
+    <a href="materias.html" class="voltar" id="linkVoltar">
+        <i class="fa-solid fa-arrow-left"></i>
+        Voltar
+    </a>
+
+    <section class="cabecalho">
+
+        <div class="icone-cabecalho">
+            <i class="fa-solid fa-clipboard-question"></i>
+        </div>
+
+        <div class="informacoes-cabecalho">
+            <p class="subtitulo">PRATIQUE SEUS CONHECIMENTOS</p>
+
+            <h1 id="nomeMateria">Carregando matéria...</h1>
+
+            <p id="tituloConteudo">Carregando conteúdo...</p>
+        </div>
+
+    </section>
+
+    <div id="mensagemStatus" class="mensagem-status">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Carregando exercícios...
+    </div>
+
+    <section id="progressoArea" class="progresso-area" hidden>
+
+        <div class="progresso-informacoes">
+            <span id="numeroQuestao">Questão 1 de 10</span>
+            <span id="porcentagem">0%</span>
+        </div>
+
+        <div class="progresso-fundo">
+            <div id="barraProgresso" class="progresso-preenchido"></div>
+        </div>
+
+    </section>
+
+    <section id="quizCard" class="quiz-card" hidden>
+
+        <div class="questao-topo">
+
+            <span id="nivelQuestao" class="nivel-questao">
+                Fácil
+            </span>
+
+            <span class="identificacao-questao">
+                <i class="fa-solid fa-book-open"></i>
+                Exercício
+            </span>
+
+        </div>
+
+        <h2 id="enunciado">Enunciado da questão</h2>
+
+        <div id="alternativas" class="alternativas"></div>
+
+        <div id="feedbackArea" class="feedback-area" hidden>
+
+            <div class="feedback-icone" id="feedbackIcone"></div>
+
+            <div>
+                <h3 id="feedbackTitulo"></h3>
+                <p id="feedbackTexto"></p>
+            </div>
+
+        </div>
+
+        <div class="botoes-questao">
+
+            <button id="botaoResponder" class="botao-principal">
+                Confirmar resposta
+                <i class="fa-solid fa-check"></i>
+            </button>
+
+            <button id="botaoProxima" class="botao-principal" hidden>
+                Próxima questão
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </section>
+
+    <section id="resultadoCard" class="resultado-card" hidden>
+
+        <div class="resultado-icone">
+            <i class="fa-solid fa-trophy"></i>
+        </div>
+
+        <p class="subtitulo">ATIVIDADE CONCLUÍDA</p>
+
+        <h2>Você terminou os exercícios!</h2>
+
+        <p class="resultado-descricao">
+            Confira seu desempenho nesta atividade.
+        </p>
+
+        <div class="resultado-estatisticas">
+
+            <div class="estatistica">
+                <span id="resultadoAcertos" class="estatistica-numero acertos">0</span>
+                <span>Acertos</span>
+            </div>
+
+            <div class="estatistica">
+                <span id="resultadoErros" class="estatistica-numero erros">0</span>
+                <span>Erros</span>
+            </div>
+
+            <div class="estatistica">
+                <span id="resultadoPorcentagem" class="estatistica-numero">0%</span>
+                <span>Aproveitamento</span>
+            </div>
+
+        </div>
+
+        <div class="botoes-resultado">
+
+            <button id="botaoRefazer" class="botao-principal">
+                <i class="fa-solid fa-rotate-right"></i>
+                Refazer exercícios
+            </button>
+
+            <button id="botaoVoltarConteudo" class="botao-secundario">
+                Voltar ao conteúdo
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="rodape">
+    <p>© 2026 Aprov+ | Sua aprovação começa aqui.</p>
+</footer>
+
+<script src="exercicios.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f9fe;
+    min-height: 100vh;
+    color: #12315b;
+}
+
+.pagina-admin {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.login-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 500px;
+    padding: 38px;
+    border-radius: 24px;
+    border: 1px solid #d8e6f4;
+    box-shadow: 0 15px 45px rgba(39, 83, 130, 0.08);
+}
+
+.voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    color: #8290a2;
+    font-size: 13px;
+    margin-bottom: 28px;
+    transition: 0.2s;
+}
+
+.voltar:hover {
+    color: #2457c5;
+}
+
+.icone-admin {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #3972b2, #2457c5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 27px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 20px rgba(36, 87, 197, 0.15);
+}
+
+.login-card h1 {
+    font-size: 25px;
+    font-weight: 750;
+    margin-bottom: 12px;
+    color: #12315b;
+}
+
+.subtitulo {
+    font-size: 13px;
+    color: #8290a2;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.login-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #12315b;
+}
+
+.campo-senha {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fbfdff;
+    border: 1px solid #d8e6f4;
+    border-radius: 13px;
+    padding: 0 15px;
+    transition: 0.2s;
+}
+
+.campo-senha:focus-within {
+    border-color: #2457c5;
+    box-shadow: 0 0 0 3px rgba(36, 87, 197, 0.10);
+}
+
+.campo-senha > i {
+    color: #3972b2;
+    font-size: 16px;
+}
+
+.campo-senha input {
+    flex: 1;
+    width: 100%;
+    height: 52px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #12315b;
+    font-size: 13px;
+}
+
+.campo-senha input::placeholder {
+    color: #a5b2c1;
+}
+
+.campo-senha button {
+    border: none;
+    background: transparent;
+    color: #8290a2;
+    cursor: pointer;
+    font-size: 15px;
+    padding: 8px;
+    transition: 0.2s;
+}
+
+.campo-senha button:hover {
+    color: #2457c5;
+}
+
+.mensagem {
+    min-height: 20px;
+    font-size: 12px;
+    margin-top: 10px;
+    color: #d45c69;
+}
+
+.botao-entrar {
+    width: 100%;
+    border: none;
+    border-radius: 13px;
+    padding: 16px;
+    background: linear-gradient(120deg, #3972b2, #2457c5);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.25s;
+    margin-top: 5px;
+}
+
+.botao-entrar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(36, 87, 197, 0.18);
+}
+
+.botao-entrar:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+.aviso {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+    color: #8290a2;
+    font-size: 11px;
+}
+
+.aviso i {
+    color: #3972b2;
+}
+
+@media (max-width: 500px) {
+    .login-card {
+        padding: 27px 22px;
+        border-radius: 20px;
+    }
+
+    .login-card h1 {
+        font-size: 22px;
+    }
+}

@@ -1,0 +1,827 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: #f5f9fe;
+    color: #12315b;
+}
+
+button,
+a {
+    font-family: inherit;
+}
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.navbar {
+    width: 100%;
+    min-height: 76px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2ebf5;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 32px;
+    gap: 30px;
+
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+/* LOGO */
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    gap: 10px;
+
+    text-decoration: none;
+}
+
+.logo-area img {
+    width: 48px;
+    height: 48px;
+
+    object-fit: contain;
+}
+
+.logo-area span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+
+    color: #2457c5;
+}
+
+/* MENU */
+
+.menu {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 10px 11px;
+
+    border-radius: 9px;
+
+    color: #63748b;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: 0.2s ease;
+}
+
+.menu a:hover,
+.menu a.ativo {
+    background: #eaf3ff;
+    color: #2457c5;
+}
+
+/* MENU IA */
+
+.menu-ia {
+    position: relative;
+}
+
+.menu-ia small {
+    position: absolute;
+
+    top: -8px;
+    right: -8px;
+
+    width: 14px;
+    height: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #2457c5;
+    color: white;
+
+    border-radius: 50%;
+
+    font-size: 8px;
+}
+
+/* USUÁRIO */
+
+.usuario-area {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    flex-shrink: 0;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+.usuario-icone {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #edf3ff;
+    color: #2457c5;
+}
+
+.usuario span {
+    color: #12315b;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* BOTÃO SAIR */
+
+#botaoSair {
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid #d8e6f4;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #71859d;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+#botaoSair:hover {
+    background: #eaf3ff;
+    color: #2457c5;
+}
+
+/* ==========================================
+   PÁGINA
+========================================== */
+
+.pagina {
+    width: 100%;
+    max-width: 1450px;
+
+    margin: 0 auto;
+
+    padding: 35px 45px 70px;
+}
+
+/* VOLTAR */
+
+.voltar {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 24px;
+
+    color: #557895;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.voltar:hover {
+    color: #2457c5;
+}
+
+/* ==========================================
+   MENSAGEM DE ERRO
+========================================== */
+
+.mensagem-erro {
+    margin-bottom: 20px;
+
+    padding: 15px 18px;
+
+    border: 1px solid #f0c4ce;
+    border-radius: 12px;
+
+    background: #fff1f3;
+    color: #a52e48;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   BANNER DO CONTEÚDO
+========================================== */
+
+.banner-conteudo {
+    min-height: 210px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 25px;
+
+    padding: 35px;
+    margin-bottom: 24px;
+
+    background: #ffffff;
+
+    border: 1px solid #d8e6f4;
+    border-radius: 20px;
+}
+
+/* ÍCONE DO CONTEÚDO */
+
+.icone-conteudo {
+    width: 78px;
+    height: 78px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+
+    background: #edf4ff;
+    color: #3268a8;
+
+    font-size: 30px;
+}
+
+/* INFORMAÇÕES */
+
+.informacoes-conteudo {
+    min-width: 0;
+    flex: 1;
+}
+
+/* ETIQUETA */
+
+.area {
+    display: inline-block;
+
+    padding: 6px 10px;
+    margin-bottom: 10px;
+
+    border-radius: 7px;
+
+    background: #f0f5fc;
+    color: #52779a;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* TÍTULO */
+
+.informacoes-conteudo h1 {
+    margin-bottom: 8px;
+
+    color: #15385f;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+
+    overflow-wrap: anywhere;
+}
+
+/* DESCRIÇÃO */
+
+.informacoes-conteudo > p {
+    max-width: 850px;
+
+    color: #74899f;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* NOME DA MATÉRIA */
+
+.materia-nome {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 14px;
+
+    color: #3972b2;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   CONTEÚDO PRINCIPAL
+========================================== */
+
+.conteudo-principal {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+/* ==========================================
+   CARD DE ESTUDO
+========================================== */
+
+.card-estudo {
+    padding: 28px;
+
+    background: #ffffff;
+
+    border: 1px solid #d8e6f4;
+    border-radius: 18px;
+}
+
+/* TÍTULO DOS CARDS */
+
+.titulo-card {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    margin-bottom: 22px;
+}
+
+/* ÍCONE DO CARD */
+
+.icone-card {
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #edf4ff;
+    color: #3268a8;
+}
+
+/* SUBTÍTULOS */
+
+.titulo-card span,
+.conclusao-texto > span,
+.exercicios-texto > span {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #3972b2;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+/* TÍTULOS */
+
+.titulo-card h2,
+.conclusao-texto h2,
+.exercicios-texto h2 {
+    color: #183b62;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+}
+
+/* TEXTO DO CONTEÚDO */
+
+.texto {
+    color: #536e89;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   DICAS
+========================================== */
+
+.dicas {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+/* CARD DE DICA */
+
+.dica {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+
+    padding: 18px;
+
+    border: 1px solid #e2ebf5;
+    border-radius: 13px;
+
+    background: #f7faff;
+}
+
+/* NÚMERO DA DICA */
+
+.numero-dica {
+    width: 35px;
+    height: 35px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: #eaf1ff;
+    color: #3268a8;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* TÍTULO DA DICA */
+
+.dica strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #294b6e;
+
+    font-size: 13px;
+}
+
+/* TEXTO DA DICA */
+
+.dica p {
+    color: #7b8fa3;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   CONCLUSÃO E EXERCÍCIOS
+========================================== */
+
+.card-conclusao,
+.card-exercicios {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 25px 28px;
+
+    border: 1px solid #d8e6f4;
+    border-radius: 18px;
+}
+
+/* CARD CONCLUSÃO */
+
+.card-conclusao {
+    background: #f0f6ff;
+}
+
+/* CARD EXERCÍCIOS */
+
+.card-exercicios {
+    background: #ffffff;
+}
+
+/* ÍCONES */
+
+.conclusao-icone,
+.exercicios-icone {
+    width: 53px;
+    height: 53px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    font-size: 22px;
+}
+
+/* ÍCONE CONCLUSÃO */
+
+.conclusao-icone {
+    background: #ffffff;
+    color: #3972b2;
+}
+
+/* ÍCONE EXERCÍCIOS */
+
+.exercicios-icone {
+    background: #fff1f6;
+    color: #df6396;
+}
+
+/* TEXTOS */
+
+.conclusao-texto,
+.exercicios-texto {
+    min-width: 0;
+    flex: 1;
+}
+
+/* DESCRIÇÕES */
+
+.conclusao-texto p,
+.exercicios-texto p {
+    margin-top: 5px;
+
+    color: #70869e;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   BOTÕES DE AÇÃO
+========================================== */
+
+#botaoConcluir,
+#botaoPraticar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 13px 18px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #2457c5;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+/* HOVER */
+
+#botaoConcluir:hover:not(:disabled),
+#botaoPraticar:hover:not(:disabled) {
+    background: #1d48a8;
+}
+
+/* CONCLUÍDO */
+
+#botaoConcluir.concluido {
+    background: #3972b2;
+}
+
+/* DESABILITADO */
+
+#botaoConcluir:disabled,
+#botaoPraticar:disabled {
+    background: #b9c8d8;
+    color: #eef3f7;
+
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   ELEMENTOS OCULTOS
+========================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   RESPONSIVIDADE - TELAS MENORES
+========================================== */
+
+@media (max-width: 1400px) {
+
+    .navbar {
+        gap: 18px;
+    }
+
+    .menu {
+        gap: 3px;
+    }
+
+    .menu a {
+        padding: 9px;
+    }
+}
+
+@media (max-width: 1250px) {
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .menu a span {
+        display: none;
+    }
+
+    .menu a {
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 1200px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        padding: 12px 20px;
+    }
+
+    .menu {
+        order: 3;
+
+        width: 100%;
+
+        justify-content: flex-start;
+
+        overflow-x: auto;
+
+        padding-bottom: 4px;
+    }
+
+    .usuario-area {
+        margin-left: auto;
+    }
+
+    .dicas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   RESPONSIVIDADE - TABLETS E CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+
+    .pagina {
+        padding: 25px 18px 45px;
+    }
+
+    .banner-conteudo {
+        align-items: flex-start;
+        flex-direction: column;
+
+        padding: 24px;
+    }
+
+    .informacoes-conteudo h1 {
+        font-size: 25px;
+    }
+
+    .card-estudo {
+        padding: 22px;
+    }
+
+    .card-conclusao,
+    .card-exercicios {
+        align-items: flex-start;
+        flex-direction: column;
+
+        padding: 22px;
+    }
+
+    #botaoConcluir,
+    #botaoPraticar {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   RESPONSIVIDADE - CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        min-height: 64px;
+        padding: 0 15px;
+    }
+
+    .logo-area img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .menu {
+        display: none;
+    }
+
+    .usuario-area {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .navbar {
+        padding: 12px 15px;
+    }
+
+    .logo-area span {
+        font-size: 20px;
+    }
+
+    .usuario span {
+        display: none;
+    }
+
+    .pagina {
+        padding: 22px 14px 40px;
+    }
+
+    .icone-conteudo {
+        width: 65px;
+        height: 65px;
+
+        font-size: 25px;
+    }
+
+    .informacoes-conteudo h1 {
+        font-size: 23px;
+    }
+
+    .titulo-card h2,
+    .conclusao-texto h2,
+    .exercicios-texto h2 {
+        font-size: 18px;
+    }
+}

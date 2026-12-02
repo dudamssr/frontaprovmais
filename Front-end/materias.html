@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprov+ | Matérias</title>
+
+    <link rel="icon" type="image/png" href="./images/iconlogo.png">
+    <link rel="stylesheet" href="materias.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="inicio.html" class="logo-link">
+        <img src="./images/iconlogo.png" class="logo" alt="Aprov+">
+    </a>
+
+    <nav class="menu">
+        <a href="inicio.html" class="menu-item">
+            <i class="fa-solid fa-house"></i><span>Início</span>
+        </a>
+        <a href="materias.html" class="menu-item ativo">
+            <i class="fa-solid fa-book"></i><span>Matérias</span>
+        </a>
+        <a href="banco.html" class="menu-item">
+            <i class="fa-solid fa-circle-question"></i><span>Banco de questões</span>
+        </a>
+        <a href="simulados.html" class="menu-item">
+            <i class="fa-solid fa-clipboard"></i><span>Simulados</span>
+        </a>
+        <a href="flashcards.html" class="menu-item">
+            <i class="fa-solid fa-layer-group"></i><span>Flashcards</span>
+        </a>
+        <a href="agenda.html" class="menu-item">
+            <i class="fa-solid fa-calendar-days"></i><span>Agenda</span>
+        </a>
+        <a href="redacao.html" class="menu-item">
+            <i class="fa-solid fa-pen"></i><span>Redação</span>
+        </a>
+        <a href="tri.html" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i><span>TRI</span>
+        </a>
+        <a href="ia.html" class="menu-item menu-ia">
+            <span class="icone-ia">
+                <i class="fa-brands fa-openai"></i><b>1</b>
+            </span>
+            <span>IA</span>
+        </a>
+        <a href="perfil.html" class="menu-item">
+            <i class="fa-solid fa-circle-user"></i><span>Perfil</span>
+        </a>
+    </nav>
+
+    <div class="usuario">
+        <div class="usuario-info">
+            <i class="fa-solid fa-circle-user"></i>
+            <div class="dados-usuario">
+                <strong id="nomeUsuario">Usuário</strong>
+                <span>Estudante</span>
+            </div>
+        </div>
+        <button class="botao-sair" id="botaoSair" title="Sair da conta">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+</header>
+
+<main class="conteudo">
+
+    <section class="cabecalho-pagina">
+        <div>
+            <span class="etiqueta">ORGANIZE SUA PREPARAÇÃO</span>
+            <h1>Minhas matérias</h1>
+            <p>Acompanhe seus conteúdos, organize sua rotina e avance nos estudos para o ENEM.</p>
+        </div>
+        <div class="cabecalho-icone">
+            <i class="fa-solid fa-book-open"></i>
+        </div>
+    </section>
+
+    <section class="resumo">
+        <article class="resumo-card">
+            <div class="resumo-icone azul">
+                <i class="fa-solid fa-book"></i>
+            </div>
+            <div>
+                <span>Matérias disponíveis</span>
+                <strong id="totalMaterias">8</strong>
+            </div>
+        </article>
+
+        <article class="resumo-card">
+            <div class="resumo-icone verde">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+                <span>Conteúdos concluídos</span>
+                <strong id="totalConcluidos">0</strong>
+            </div>
+        </article>
+
+        <article class="resumo-card">
+            <div class="resumo-icone roxo">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div>
+                <span>Progresso geral</span>
+                <strong id="progressoGeral">0%</strong>
+            </div>
+        </article>
+    </section>
+
+    <section class="painel-materias">
+        <div class="secao-topo">
+            <div>
+                <span class="titulo-pequeno">SEU PLANO DE ESTUDOS</span>
+                <h2>Área de conhecimento</h2>
+                <p>Selecione uma matéria para visualizar e acompanhar seus conteúdos.</p>
+            </div>
+        </div>
+
+        <div class="ferramentas">
+            <div class="campo-busca">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="buscarMateria" placeholder="Buscar matéria ou conteúdo...">
+            </div>
+
+            <select id="filtroStatus" aria-label="Filtrar matérias">
+                <option value="todas">Todas as matérias</option>
+                <option value="pendentes">Com conteúdos pendentes</option>
+                <option value="concluidas">Todas concluídas</option>
+            </select>
+        </div>
+
+        <div class="filtros-area" id="filtrosArea">
+            <button class="filtro-area ativo" data-area="todas">Todas</button>
+            <button class="filtro-area" data-area="Linguagens">Linguagens</button>
+            <button class="filtro-area" data-area="Humanas">Ciências Humanas</button>
+            <button class="filtro-area" data-area="Natureza">Ciências da Natureza</button>
+            <button class="filtro-area" data-area="Matemática">Matemática</button>
+        </div>
+
+        <div class="grade-materias" id="gradeMaterias"></div>
+
+        <div class="sem-resultados" id="semResultados" hidden>
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <h3>Nenhuma matéria encontrada</h3>
+            <p>Tente alterar sua busca ou selecionar outro filtro.</p>
+        </div>
+    </section>
+
+    <section class="painel-conteudos" id="painelConteudos" hidden>
+        <div class="conteudos-topo">
+            <div class="identificacao-materia">
+                <div class="icone-materia grande" id="iconeMateriaDetalhe">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+                <div>
+                    <span class="titulo-pequeno" id="areaMateriaDetalhe">MATÉRIA</span>
+                    <h2 id="tituloMateriaDetalhe">Conteúdos</h2>
+                    <p id="descricaoMateriaDetalhe">Acompanhe seu progresso nesta matéria.</p>
+                </div>
+            </div>
+
+            <button class="botao-voltar" id="voltarMaterias">
+                <i class="fa-solid fa-arrow-left"></i> Voltar às matérias
+            </button>
+        </div>
+
+        <div class="progresso-materia">
+            <div class="progresso-info">
+                <span>Progresso da matéria</span>
+                <strong id="progressoMateriaTexto">0%</strong>
+            </div>
+            <div class="barra-progresso">
+                <div id="barraProgressoMateria"></div>
+            </div>
+        </div>
+
+        <div class="lista-conteudos" id="listaConteudos"></div>
+    </section>
+
+    <div class="mensagem" id="mensagem" role="status"></div>
+
+</main>
+
+<script src="materias.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aprov+</title>
+
+    <link rel="icon" type="image/png" href="./images/iconlogo.png">
+    <link rel="stylesheet" href="perfil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="inicio.html" class="logo-link">
+        <img src="./images/iconlogo.png" class="logo" alt="Aprov+">
+    </a>
+
+    <nav class="menu">
+
+        <a href="inicio.html" class="menu-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Início</span>
+        </a>
+
+        <a href="materias.html" class="menu-item">
+            <i class="fa-solid fa-book"></i>
+            <span>Matérias</span>
+        </a>
+
+        <a href="banco.html" class="menu-item">
+            <i class="fa-solid fa-circle-question"></i>
+            <span>Banco de questões</span>
+        </a>
+
+        <a href="simulados.html" class="menu-item">
+            <i class="fa-solid fa-clipboard"></i>
+            <span>Simulados</span>
+        </a>
+
+        <a href="flashcards.html" class="menu-item">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Flashcards</span>
+        </a>
+
+        <a href="agenda.html" class="menu-item">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Agenda</span>
+        </a>
+
+        <a href="redacao.html" class="menu-item">
+            <i class="fa-solid fa-pen-nib"></i>
+            <span>Redação</span>
+        </a>
+
+        <a href="tri.html" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>TRI</span>
+        </a>
+
+        <a href="ia.html" class="menu-item menu-ia">
+            <span class="icone-ia">
+                <i class="fa-brands fa-openai"></i>
+                <b>1</b>
+            </span>
+            <span>IA</span>
+        </a>
+
+        <a href="perfil.html" class="menu-item ativo">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>Perfil</span>
+        </a>
+    </nav>
+
+    <div class="usuario">
+        <div class="usuario-info">
+            <i class="fa-solid fa-circle-user"></i>
+            <div class="dados-usuario">
+                <strong id="nomeUsuario">Usuário</strong>
+                <span>Estudante</span>
+            </div>
+        </div>
+
+        <button class="botao-sair" id="botaoSair" onclick="localStorage.clear(); window.location.href='login.html';">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+
+</header>
+
+<main class="conteudo">
+
+    <section class="banner-perfil">
+
+        <div class="banner-esquerda">
+
+            <div class="avatar-perfil">
+                <i class="fa-solid fa-circle-user"></i>
+            </div>
+
+            <div class="informacoes-banner">
+                <span class="etiqueta-banner">
+                    PERFIL DO ESTUDANTE
+                </span>
+
+                <h1 id="nomePerfilBanner">
+                    Usuário
+                </h1>
+
+                <p>
+                    Estudante Aprov+
+                </p>
+
+                <div class="dados-banner">
+
+                    <div class="dado-banner">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span id="emailPerfilBanner">
+                            seuemail@email.com
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="pontos-banner">
+            <span class="pontos-label">
+                PONTOS TOTAIS
+            </span>
+
+            <div class="pontos-numero">
+                <i class="fa-solid fa-star"></i>
+                <strong id="pontosTotais">0</strong>
+            </div>
+
+            <span class="pontos-texto">
+                pontos conquistados
+            </span>
+        </div>
+
+    </section>
+
+    <section class="grid-perfil">
+        <div class="card informacoes-card">
+            <div class="cabecalho-card">
+                <div>
+                    <span class="titulo-pequeno">INFORMAÇÕES</span>
+                    <h2>Dados pessoais</h2>
+                </div>
+
+                <button class="botao-editar" id="botaoEditar">
+                    <i class="fa-solid fa-pen"></i>
+                    Editar
+                </button>
+            </div>
+
+            <div class="perfil-dados">
+
+                <div class="campo">
+                    <div class="campo-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="campo-info">
+                        <span>Nome</span>
+                        <strong id="perfilNome">Usuário</strong>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <div class="campo-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="campo-info">
+                        <span>E-mail</span>
+                        <strong id="perfilEmail">seuemail@email.com</strong>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <div class="campo-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div class="campo-info">
+                        <span>Perfil</span>
+                        <strong>Estudante</strong>
+                    </div>
+                </div>
+
+                
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card desempenho-card">
+            <div class="cabecalho-card">
+                <div>
+                    <span class="titulo-pequeno">DESEMPENHO</span>
+                    <h2>Resumo dos estudos</h2>
+                </div>
+            </div>
+
+            <div class="estatisticas">
+
+                <div class="estatistica">
+                    <div class="estatistica-icon">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+                    <div class="estatistica-info">
+                        <strong id="questoesResolvidas">0</strong>
+                        <span>Questões resolvidas</span>
+                    </div>
+                </div>
+
+                <div class="estatistica">
+                    <div class="estatistica-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div class="estatistica-info">
+                        <strong id="taxaAcertos">0%</strong>
+                        <span>Taxa de acertos</span>
+                    </div>
+                </div>
+
+                <div class="estatistica">
+                    <div class="estatistica-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="estatistica-info">
+                        <strong id="tempoEstudo">0h</strong>
+                        <span>Tempo de estudo</span>
+                    </div>
+                </div>
+
+                <div class="estatistica">
+                    <div class="estatistica-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <div class="estatistica-info">
+                        <strong id="progresso">0%</strong>
+                        <span>Progresso geral</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="grid-perfil">
+
+        <div class="card preferencias-card">
+            <div class="cabecalho-card">
+                <div>
+                    <span class="titulo-pequeno">PREFERÊNCIAS</span>
+                    <h2>Preferências de estudo</h2>
+                </div>
+            </div>
+
+            <div class="lista-preferencias">
+
+                <div class="preferencia">
+                    <div class="preferencia-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <div class="preferencia-info">
+                        <strong>Meta diária de questões</strong>
+                        <span>Defina quantas questões deseja resolver por dia.</span>
+                    </div>
+                    <div class="preferencia-valor">
+                        <strong id="metaQuestoes">0</strong>
+                        <span>questões</span>
+                    </div>
+                </div>
+
+                <div class="preferencia">
+                    <div class="preferencia-icon">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <div class="preferencia-info">
+                        <strong>Matérias favoritas</strong>
+                        <span>Matérias que você acompanha com mais frequência.</span>
+                    </div>
+                    <div class="preferencia-valor">
+                        <strong id="materiasFavoritas">0</strong>
+                        <span>matérias</span>
+                    </div>
+                </div>
+
+                <div class="preferencia">
+                    <div class="preferencia-icon">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <div class="preferencia-info">
+                        <strong>Notificações</strong>
+                        <span>Receba lembretes sobre seus estudos e atividades.</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="notificacoes" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card conta-card">
+            <div class="cabecalho-card">
+                <div>
+                    <span class="titulo-pequeno">CONTA</span>
+                    <h2>Segurança</h2>
+                </div>
+            </div>
+
+            <div class="acoes-conta">
+
+                <a href="esqueci-senha.html" class="acao-conta" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+                    <div class="acao-icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <div class="acao-info">
+                        <strong>Alterar senha</strong>
+                        <span>Atualize a senha da sua conta</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta"></i>
+                </a>
+
+                <a href="login.html" class="acao-conta" onclick="localStorage.clear()" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+                    <div class="acao-icon sair">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </div>
+                    <div class="acao-info">
+                        <strong>Sair da conta</strong>
+                        <span>Encerrar sua sessão atual</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta"></i>
+                </a>
+
+            </div>
+        </div>
+
+    </section>
+
+    <section class="card atividade-card">
+        <div class="cabecalho-card">
+            <div>
+                <span class="titulo-pequeno">ATIVIDADE</span>
+                <h2>Últimas atividades</h2>
+            </div>
+            <span class="atividade-status">Atividade recente</span>
+        </div>
+
+        <div class="atividade-vazia" id="atividadeVazia">
+            <div class="atividade-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div>
+                <strong>Nenhuma atividade registrada</strong>
+                <span>Suas atividades de estudo aparecerão aqui conforme você utilizar a plataforma.</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-final">
+        <a href="admin-login.html" class="botao-admin">
+            <i class="fa-solid fa-shield-halved"></i>
+            Entrar como administrador
+        </a>
+    </section>
+
+</main>
+
+<script src="perfil.js"></script>
+
+</body>
+</html>

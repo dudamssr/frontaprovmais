@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redação - Aprov+</title>
+
+    <link rel="icon" type="image/png" href="./images/iconlogo.png">
+    <link rel="stylesheet" href="inicio.css">
+    <link rel="stylesheet" href="redacao.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="inicio.html" class="logo-link">
+        <img src="./images/iconlogo.png" class="logo" alt="Aprov+">
+    </a>
+
+    <nav class="menu">
+        <a href="inicio.html" class="menu-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Início</span>
+        </a>
+        <a href="materias.html" class="menu-item">
+            <i class="fa-solid fa-book"></i>
+            <span>Matérias</span>
+        </a>
+        <a href="banco.html" class="menu-item">
+            <i class="fa-solid fa-circle-question"></i>
+            <span>Banco de questões</span>
+        </a>
+        <a href="simulados.html" class="menu-item">
+            <i class="fa-solid fa-clipboard"></i>
+            <span>Simulados</span>
+        </a>
+        <a href="flashcards.html" class="menu-item">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Flashcards</span>
+        </a>
+        <a href="agenda.html" class="menu-item">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Agenda</span>
+        </a>
+        <a href="redacao.html" class="menu-item ativo">
+            <i class="fa-solid fa-pen"></i>
+            <span>Redação</span>
+        </a>
+        <a href="tri.html" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>TRI</span>
+        </a>
+        <a href="ia.html" class="menu-item menu-ia">
+            <span class="icone-ia">
+                <i class="fa-brands fa-openai"></i>
+                <b>1</b>
+            </span>
+            <span>IA</span>
+        </a>
+        <a href="perfil.html" class="menu-item">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>Perfil</span>
+        </a>
+    </nav>
+
+    <div class="usuario">
+        <div class="usuario-info">
+            <i class="fa-solid fa-circle-user"></i>
+            <div class="dados-usuario">
+                <strong id="nomeUsuario">Eduarda Massaro</strong>
+                <span>Estudante</span>
+            </div>
+        </div>
+
+        <button class="botao-sair" id="botaoSair">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+</header>
+
+<main class="conteudo-redacao">
+
+    <section class="cabecalho-redacao">
+    <div class="texto-cabecalho-redacao">
+        <span class="etiqueta-redacao">PRATIQUE E EVOLUA</span>
+        <h1>Redação</h1>
+        <p>Escreva, envie e receba correção por IA nas 5 competências.</p>
+    </div>
+
+    <div class="icone-cabecalho-redacao">
+        <i class="fa-solid fa-pen-nib"></i>
+    </div>
+</section>
+
+    <!-- ABAS DE NAVEGAÇÃO SUPERIOR -->
+    <div class="abas-redacao">
+        <button type="button" class="btn-aba ativo" id="abaEscrever">
+            <i class="fa-solid fa-pen-nib"></i> Escrever redação
+        </button>
+        <button type="button" class="btn-aba" id="abaHistorico">
+            <i class="fa-solid fa-clock-rotate-left"></i> Histórico
+        </button>
+    </div>
+
+    <!-- SEÇÃO PRINCIPAL: FORMULÁRIO DE REDAÇÃO + PAINEL DE FEEDBACK -->
+    <div id="viewEscrever" class="grid-redacao">
+
+        <!-- LADO ESQUERDO: FORMULÁRIO / NOTA -->
+        <div class="coluna-esquerda-redacao">
+            
+            <div class="card-redacao">
+                <div class="subtitulo-card">
+                    <i class="fa-solid fa-pencil icone-subtitulo"></i>
+                    <h2>Nova redação</h2>
+                </div>
+
+                <div class="grupo-input">
+                    <label for="selectTema">Tema</label>
+                    <div class="select-wrapper">
+                        <select id="selectTema" class="input-redacao">
+                            <option value="Os desafios da saúde mental no Brasil">Os desafios da saúde mental no Brasil</option>
+                            <option value="Impactos da inteligência artificial no mercado de trabalho">Impactos da inteligência artificial no mercado de trabalho</option>
+                            <option value="Caminhos para combater a intolerância religiosa no Brasil">Caminhos para combater a intolerância religiosa no Brasil</option>
+                            <option value="Desafios para a preservação do meio ambiente">Desafios para a preservação do meio ambiente</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down icone-select"></i>
+                    </div>
+                </div>
+
+                <div class="grupo-input">
+                    <label for="inputTitulo">Título (opcional)</label>
+                    <input type="text" id="inputTitulo" class="input-redacao" placeholder="Dê um título à sua redação">
+                </div>
+
+                <div class="grupo-input">
+                    <div class="linha-label-textarea">
+                        <label for="textareaRedacao">Sua redação</label>
+                        <span id="contadorCaracteres" class="contador-caracteres">(0 caracteres)</span>
+                    </div>
+                    <textarea id="textareaRedacao" class="textarea-redacao" placeholder="Escreva sua redação dissertativa-argumentativa aqui..."></textarea>
+                </div>
+
+                <button type="button" id="btnEnviarRedacao" class="btn-enviar-redacao" disabled>
+                    <i class="fa-regular fa-paper-plane"></i> Enviar para correção
+                </button>
+                <span class="aviso-caracteres">Escreva pelo menos 100 caracteres para enviar.</span>
+            </div>
+
+            <!-- CARD DA NOTA FINAL (Aparece após a correção) -->
+            <div id="cardNotaFinal" class="card-nota-redacao hidden">
+                <i class="fa-solid fa-award icone-nota-redacao"></i>
+                <span class="label-nota">Nota da redação</span>
+                <div class="valor-nota-redacao" id="valorNotaTotal">960</div>
+                <p class="subtexto-nota">de 1000 pontos</p>
+            </div>
+
+        </div>
+
+        <!-- LADO DIREITO: COMPETÊNCIAS / CORREÇÃO -->
+        <div class="coluna-direita-redacao">
+
+            <!-- ESTADO 1: AS 5 COMPETÊNCIAS (INICIAL) -->
+            <div id="panelCompetenciasInicial" class="card-redacao card-info-side">
+                <div class="subtitulo-card">
+                    <i class="fa-solid fa-ribbon icone-subtitulo"></i>
+                    <h2>As 5 competências</h2>
+                </div>
+
+                <ul class="lista-competencias-inicial">
+                    <li>
+                        <span class="badge-comp">1</span>
+                        <span>Domínio da norma culta</span>
+                    </li>
+                    <li>
+                        <span class="badge-comp">2</span>
+                        <span>Compreensão da proposta</span>
+                    </li>
+                    <li>
+                        <span class="badge-comp">3</span>
+                        <span>Argumentação e repertório</span>
+                    </li>
+                    <li>
+                        <span class="badge-comp">4</span>
+                        <span>Coesão e coerência</span>
+                    </li>
+                    <li>
+                        <span class="badge-comp">5</span>
+                        <span>Proposta de intervenção</span>
+                    </li>
+                </ul>
+
+                <p class="legenda-competencias">
+                    Cada competência vale até 200 pontos. A IA corrige sua redação e dá feedback detalhado.
+                </p>
+            </div>
+
+            <!-- ESTADO 2: DETALHAMENTO DA CORREÇÃO (PÓS-ENVIAR) -->
+            <div id="panelCorrecaoDetalhada" class="painel-correcao-detalhada hidden">
+                
+                <!-- BARRAS DAS COMPETÊNCIAS -->
+                <div class="card-redacao">
+                    <div class="subtitulo-card">
+                        <i class="fa-solid fa-ribbon icone-subtitulo"></i>
+                        <h2>Correção por competências</h2>
+                    </div>
+
+                    <div class="lista-competencias-detalhas">
+                        <div class="item-competencia-detalhe">
+                            <div class="topo-comp">
+                                <strong>Competência 1: Domínio da norma culta da língua escrita</strong>
+                                <span><b id="notaComp1">200</b>/200</span>
+                            </div>
+                            <div class="barra-comp"><div class="barra-fill" id="fillComp1" style="width: 100%"></div></div>
+                            <p id="feedbackComp1">O texto apresenta excelente domínio da norma padrão, com sintaxe fluida, vocabulário preciso e ausência de desvios gramaticais.</p>
+                        </div>
+
+                        <div class="item-competencia-detalhe">
+                            <div class="topo-comp">
+                                <strong>Competência 2: Compreender a proposta e aplicar conceitos de várias áreas</strong>
+                                <span><b id="notaComp2">200</b>/200</span>
+                            </div>
+                            <div class="barra-comp"><div class="barra-fill" id="fillComp2" style="width: 100%"></div></div>
+                            <p id="feedbackComp2">Excelente uso de repertório sociocultural, integrando Foucault, a Reforma Psiquiátrica e a Constituição Federal para embasar a argumentação.</p>
+                        </div>
+
+                        <div class="item-competencia-detalhe">
+                            <div class="topo-comp">
+                                <strong>Competência 3: Selecionar, relacionar, organizar e interpretar informações</strong>
+                                <span><b id="notaComp3">200</b>/200</span>
+                            </div>
+                            <div class="barra-comp"><div class="barra-fill" id="fillComp3" style="width: 100%"></div></div>
+                            <p id="feedbackComp3">Os argumentos são muito bem desenvolvidos e organizados de forma lógica, estabelecendo uma clara relação entre o repertório e a problemática brasileira.</p>
+                        </div>
+
+                        <div class="item-competencia-detalhe">
+                            <div class="topo-comp">
+                                <strong>Competência 4: Conhecimento dos mecanismos linguísticos necessários para a construção da argumentação</strong>
+                                <span><b id="notaComp4">200</b>/200</span>
+                            </div>
+                            <div class="barra-comp"><div class="barra-fill" id="fillComp4" style="width: 100%"></div></div>
+                            <p id="feedbackComp4">O uso de conectivos entre e dentro dos parágrafos é exemplar, garantindo a coesão textual e a progressão das ideias.</p>
+                        </div>
+
+                        <div class="item-competencia-detalhe">
+                            <div class="topo-comp">
+                                <strong>Competência 5: Proposta de intervenção</strong>
+                                <span><b id="notaComp5">160</b>/200</span>
+                            </div>
+                            <div class="barra-comp"><div class="barra-fill" id="fillComp5" style="width: 80%"></div></div>
+                            <p id="feedbackComp5">A proposta é completa (agente, ação, modo/meio, efeito e detalhamento), mas poderia ter sido mais detalhada em algum dos elementos para garantir a pontuação máxima.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD COMENTÁRIOS -->
+                <div class="card-redacao">
+                    <div class="subtitulo-card">
+                        <i class="fa-regular fa-lightbulb icone-subtitulo"></i>
+                        <h2>Comentários</h2>
+                    </div>
+                    <p id="textoComentarios" class="texto-feedback-geral">
+                        A redação é de alto nível, apresentando uma estrutura sólida, bom repertório e argumentação consistente. O texto flui de forma muito clara e profissional.
+                    </p>
+                </div>
+
+                <!-- CARD SUGESTÕES DE MELHORIA -->
+                <div class="card-redacao">
+                    <div class="subtitulo-card">
+                        <i class="fa-solid fa-chart-line icone-subtitulo"></i>
+                        <h2>Sugestões de melhoria</h2>
+                    </div>
+                    <p id="textoSugestoes" class="texto-feedback-geral">
+                        Embora a redação esteja excelente, para garantir os 200 pontos na Competência 5, tente detalhar ainda mais o modo/meio. Por exemplo, especifique de onde virá a verba para os investimentos ou dê um exemplo concreto de como as campanhas nas escolas podem ser estruturadas (ex: rodas de conversa).
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+   
+    <div id="viewHistorico" class="view-historico hidden">
+        <div class="card-redacao">
+            <div class="subtitulo-card">
+                <i class="fa-solid fa-clock-rotate-left icone-subtitulo"></i>
+                <h2>Minhas redações corrigidas</h2>
+            </div>
+            
+            <div id="listaHistoricoRedacoes" class="lista-historico">
+                
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script src="redacao.js"></script>
+</body>
+</html>

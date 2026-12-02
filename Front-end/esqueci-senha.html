@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprov+ Redefinir Senha</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <main class="pagina-login">
+        <section class="card-login">
+
+            <div class="perfil">
+                <img src="images/iconlogo.png" alt="Ícone de email" id="fotoPerfil">
+            </div>
+
+            <div class="cabecalho">
+                <h1>Redefinir senha</h1>
+                <p>Enviaremos um link para você redefinir as configurações de segurança.</p>
+            </div>
+
+            <form id="formEsqueciSenha">
+                <div class="campo">
+                    <label for="email">Endereço de e-mail</label>
+                    <input type="email" id="email" name="email" placeholder="você@exemplo.com" autocomplete="email" required>
+                </div>
+
+                <div id="mensagem" class="mensagem"></div>
+
+                <button type="submit" class="botao-login">Enviar link de redefinição</button>
+            </form>
+
+            <div class="cadastro" style="margin-top: 20px;">
+                <a href="login.html">← Voltar para a página de login</a>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="esqueci-senha.js"></script>
+</body>
+</html>

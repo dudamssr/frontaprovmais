@@ -1,0 +1,619 @@
+/* =========================
+   CONTAINER E ESTRUTURA GERAL
+========================= */
+
+.conteudo-simulados {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.etapa-container {
+    display: none;
+    animation: fadeIn 0.25s ease-in-out;
+}
+
+.etapa-container.ativo {
+    display: block;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* =========================
+   ETAPA 1: CONFIGURAÇÃO DO SIMULADO
+========================= */
+
+.cabecalho-simulado h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #12315b;
+    margin-bottom: 8px;
+}
+
+.cabecalho-simulado p {
+    font-size: 15px;
+    color: #6d7e94;
+    margin-bottom: 35px;
+}
+
+/* GRID DE SELEÇÃO DE TIPO */
+.grid-tipos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.card-opcao {
+    background: white;
+    border: 2px solid #e2ebf5;
+    border-radius: 16px;
+    padding: 24px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.card-opcao:hover {
+    border-color: #3b71ca;
+}
+
+.card-opcao.ativo {
+    border-color: #2b62b7;
+    background: #eaf3ff;
+    box-shadow: 0 4px 12px rgba(43, 98, 183, 0.08);
+}
+
+.icone-opcao {
+    width: 44px;
+    height: 44px;
+    background: #d8e6f7;
+    color: #2b62b7;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.card-opcao h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #12315b;
+    margin-bottom: 4px;
+}
+
+.card-opcao p, .card-opcao span {
+    font-size: 12px;
+    color: #6d7e94;
+}
+
+/* PAINEL DE ESCOLHA DA MATÉRIA (PÍLULAS) */
+.box-materia-container, .box-cronometro {
+    background: white;
+    border: 1px solid #e2ebf5;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.subtitulo-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #12315b;
+    font-weight: 700;
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+.grid-tags-materias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag-materia-btn {
+    background: #f0f5fa;
+    color: #12315b;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tag-materia-btn:hover {
+    background: #e2ebf5;
+}
+
+.tag-materia-btn.ativo {
+    background: #2b62b7;
+    color: white;
+    box-shadow: 0 2px 8px rgba(43, 98, 183, 0.2);
+}
+
+/* CRONÔMETRO */
+.grid-cronometro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.crono-card {
+    justify-content: center;
+    padding: 22px;
+    text-align: center;
+}
+
+.icone-crono {
+    font-size: 22px;
+    color: #2b62b7;
+}
+
+.crono-card strong {
+    display: block;
+    color: #12315b;
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.btn-primary {
+    width: 100%;
+    background: #2b558c;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-primary:hover {
+    background: #1f4270;
+}
+
+/* =========================
+   ETAPA 2: QUESTÕES E RESOLUÇÃO
+========================= */
+
+.topo-questao {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 12px;
+}
+
+.topo-questao h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #12315b;
+}
+
+.topo-questao span {
+    font-size: 13px;
+    color: #6d7e94;
+}
+
+.topo-direita {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.btn-finalizar-top {
+    background: transparent;
+    color: #d93838;
+    border: none;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-finalizar-top:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+.info-status-topo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge-cronometro {
+    background: #e8f2ff;
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.barra-progresso-container {
+    width: 100%;
+    height: 6px;
+    background: #e2ebf5;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.barra-progresso-fill {
+    height: 100%;
+    width: 0%;
+    background: #2b62b7;
+    transition: width 0.3s ease;
+}
+
+.card-questao {
+    background: white;
+    border: 1px solid #e2ebf5;
+    border-radius: 18px;
+    padding: 32px;
+}
+
+.tags-questao {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tag {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tag-materia {
+    background: #e8f3fd;
+    color: #2f6cb3;
+}
+
+.tag-dificuldade {
+    background: #e2f7ed;
+    color: #27a063;
+}
+
+.pergunta-texto {
+    font-size: 18px;
+    font-weight: 700;
+    color: #12315b;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.lista-alternativas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.item-alternativa {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border: 1px solid #e2ebf5;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.item-alternativa:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.item-alternativa.selecionada {
+    border-color: #2b62b7;
+    background: #f0f6ff;
+}
+
+.letra-alternativa {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #eff5fc;
+    color: #2b62b7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.item-alternativa.selecionada .letra-alternativa {
+    background: #2b62b7;
+    color: white;
+}
+
+.texto-alternativa {
+    font-size: 15px;
+    color: #12315b;
+}
+
+.rodape-questao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 22px;
+    border-top: 1px solid #edf2f7;
+}
+
+.btn-revisao {
+    background: none;
+    border: none;
+    color: #6d7e94;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.btn-revisao.marcado {
+    color: #d97706;
+}
+
+.acoes-navegacao {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-secundario {
+    background: #f1f5f9;
+    color: #64748b;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-secundario:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-primary-small {
+    background: #2b62b7;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* =========================
+   ETAPA 3: DASHBOARD E RESULTADOS
+========================= */
+
+.card-pontuacao {
+    background: #2b558c;
+    color: white;
+    border-radius: 18px;
+    padding: 40px 20px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.icone-trofeu {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.card-pontuacao h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.pontos-numero {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.card-pontuacao p {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-top: 6px;
+}
+
+.grid-resumo-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.card-stat {
+    background: white;
+    border: 1px solid #e2ebf5;
+    border-radius: 14px;
+    padding: 22px 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.icone-stat {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.icone-acertos { color: #22c55e; }
+.icone-erros { color: #ef4444; }
+.icone-tempo { color: #3b82f6; }
+.icone-porcentagem { color: #2563eb; }
+
+.card-stat strong {
+    font-size: 22px;
+    color: #12315b;
+    font-weight: 700;
+}
+
+.card-stat span {
+    font-size: 12px;
+    color: #6d7e94;
+}
+
+.card-materias-stats, .card-correcao-container {
+    background: white;
+    border: 1px solid #e2ebf5;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.cabecalho-materias, .cabecalho-correcao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #12315b;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.lista-stats-materias {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.linha-stat-materia {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.nome-materia-stat {
+    width: 110px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #12315b;
+}
+
+.barra-materia-container {
+    flex: 1;
+    height: 8px;
+    background: #edf2f7;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.barra-materia-fill {
+    height: 100%;
+    background: #2b62b7;
+    border-radius: 10px;
+}
+
+.fracao-materia-stat {
+    font-size: 12px;
+    color: #6d7e94;
+    width: 35px;
+    text-align: right;
+    font-weight: 600;
+}
+
+.item-correcao {
+    padding: 18px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.item-correcao:last-child {
+    border-bottom: none;
+}
+
+.titulo-correcao {
+    font-size: 14px;
+    font-weight: 700;
+    color: #12315b;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.icone-resultado {
+    font-size: 16px;
+    margin-top: 1px;
+}
+
+.icone-resultado.correto { color: #22c55e; }
+.icone-resultado.incorreto { color: #ef4444; }
+
+.resposta-usuario {
+    font-size: 13px;
+    margin-bottom: 4px;
+    padding-left: 24px;
+    font-weight: 600;
+}
+
+.resposta-usuario.errada { color: #ef4444; }
+.resposta-usuario.certa { color: #22c55e; }
+
+.resolucao-texto {
+    font-size: 13px;
+    color: #475569;
+    padding-left: 24px;
+    line-height: 1.4;
+}
+
+.resolucao-texto strong {
+    color: #2b62b7;
+}
+
+.acoes-finais {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-inicio-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+@media(max-width: 768px) {
+    .grid-tipos, .grid-cronometro, .grid-resumo-stats {
+        grid-template-columns: 1fr;
+    }
+}

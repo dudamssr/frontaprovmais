@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo da TRI - Aprov+</title>
+
+    <link rel="icon" type="image/png" href="./images/iconlogo.png">
+    <link rel="stylesheet" href="inicio.css">
+    <link rel="stylesheet" href="tri.css">
+
+   
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="inicio.html" class="logo-link">
+        <img src="./images/iconlogo.png" class="logo" alt="Aprov+">
+    </a>
+
+    <nav class="menu">
+        <a href="inicio.html" class="menu-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Início</span>
+        </a>
+        <a href="materias.html" class="menu-item">
+            <i class="fa-solid fa-book"></i>
+            <span>Matérias</span>
+        </a>
+        <a href="banco.html" class="menu-item">
+            <i class="fa-solid fa-circle-question"></i>
+            <span>Banco de questões</span>
+        </a>
+        <a href="simulados.html" class="menu-item">
+            <i class="fa-solid fa-clipboard"></i>
+            <span>Simulados</span>
+        </a>
+        <a href="flashcards.html" class="menu-item">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Flashcards</span>
+        </a>
+        <a href="agenda.html" class="menu-item">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Agenda</span>
+        </a>
+        <a href="redacao.html" class="menu-item">
+            <i class="fa-solid fa-pen"></i>
+            <span>Redação</span>
+        </a>
+        <a href="tri.html" class="menu-item ativo">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>TRI</span>
+        </a>
+        <a href="ia.html" class="menu-item menu-ia">
+            <span class="icone-ia">
+                <i class="fa-brands fa-openai"></i>
+                <b>1</b>
+            </span>
+            <span>IA</span>
+        </a>
+        <a href="perfil.html" class="menu-item">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>Perfil</span>
+        </a>
+    </nav>
+
+    <div class="usuario">
+        <div class="usuario-info">
+            <i class="fa-solid fa-circle-user"></i>
+            <div class="dados-usuario">
+                <strong id="nomeUsuario">Eduarda Massaro</strong>
+                <span>Estudante</span>
+            </div>
+        </div>
+
+        <button class="botao-sair" id="botaoSair">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+</header>
+
+<main class="conteudo-tri">
+
+   <section class="cabecalho-tri">
+    <div class="texto-cabecalho-tri">
+        <span class="etiqueta-tri">ANALISE SEU DESEMPENHO</span>
+        <h1>Cálculo da TRI</h1>
+        <p>Estime sua nota TRI com Inteligência Artificial.</p>
+    </div>
+
+    <div class="icone-cabecalho-tri">
+        <i class="fa-solid fa-chart-line"></i>
+    </div>
+</section>
+
+    <div class="grid-tri">
+
+        <!-- LADO ESQUERDO: FORMULÁRIO / DADOS DA PROVA -->
+        <div class="card-tri card-formulario">
+            <div class="subtitulo-tri">
+                <div class="icone-box-tri"><i class="fa-solid fa-calculator"></i></div>
+                <h2>Dados da sua prova</h2>
+            </div>
+
+            <div class="grupo-campo">
+                <label class="label-campo">Área do conhecimento</label>
+                <div class="grid-areas">
+                    <button type="button" class="btn-area ativo" data-area="Linguagens e Códigos">Linguagens e Códigos</button>
+                    <button type="button" class="btn-area" data-area="Ciências Humanas">Ciências Humanas</button>
+                    <button type="button" class="btn-area" data-area="Ciências da Natureza">Ciências da Natureza</button>
+                    <button type="button" class="btn-area" data-area="Matemática">Matemática</button>
+                </div>
+            </div>
+
+            <!-- ACERTOS TOTAIS -->
+    <div class="grupo-slider">
+        <div class="linha-label-slider">
+            <span>Acertos totais</span>
+            <strong id="valorAcertosTotais">0</strong>
+        </div>
+
+        <div class="barra-total">
+            <div id="progressoAcertosTotais"></div>
+        </div>
+    </div>
+
+            <!-- ACERTOS POR DIFICULDADE (3 BARRAS LADO A LADO/INTEGRADAS) -->
+            <div class="grupo-dificuldades">
+                <div class="col-dif">
+                    <div class="lbl-dif">Fáceis <strong id="valorFaceis">0</strong></div>
+                    <input type="range" id="sliderFaceis" min="0" max="15" value="0" class="slider-input slider-verde">
+                </div>
+                <div class="col-dif">
+                    <div class="lbl-dif">Médias <strong id="valorMedias">0</strong></div>
+                    <input type="range" id="sliderMedias" min="0" max="15" value="0" class="slider-input slider-azul-escuro">
+                </div>
+                <div class="col-dif">
+                    <div class="lbl-dif">Difíceis <strong id="valorDificeis">0</strong></div>
+                    <input type="range" id="sliderDificeis" min="0" max="15" value="0" class="slider-input slider-vermelho">
+                </div>
+            </div>
+
+            <!-- META DE NOTA -->
+            <div class="grupo-slider">
+                <div class="linha-label-slider">
+                    <span>Meta de nota</span>
+                    <strong id="valorMeta">800</strong>
+                </div>
+                <input type="range" id="sliderMeta" min="400" max="1000" step="10" value="800" class="slider-input slider-azul">
+            </div>
+
+            <button type="button" id="btnCalcularTRI" class="btn-calcular-tri">
+                <i class="fa-solid fa-calculator"></i> Calcular TRI estimada
+            </button>
+        </div>
+
+        <!-- LADO DIREITO: ESTADO INICIAL (GRÁFICO DE EVOLUÇÃO) -->
+        <div id="painelInicial" class="card-tri painel-resultado-estado">
+            <div class="subtitulo-tri">
+                <div class="icone-box-tri"><i class="fa-solid fa-chart-line"></i></div>
+                <h2>Evolução da TRI estimada</h2>
+            </div>
+
+            <div class="wrapper-grafico">
+                <canvas id="graficoEvolucaoTRI"></canvas>
+            </div>
+
+            <p class="legenda-inicial">Preencha os dados e clique em "Calcular" para ver sua estimativa.</p>
+        </div>
+
+        <!-- LADO DIREITO: ESTADO PÓS-CÁLCULO (RESULTADOS) -->
+        <div id="painelResultado" class="painel-resultado-estado hidden">
+            
+            <!-- CARD NOTA PRINCIPAL -->
+            <div class="card-nota-tri">
+                <i class="fa-solid fa-award icone-nota-tri"></i>
+                <span>Nota TRI estimada</span>
+                <div id="notaTRIExibida" class="valor-nota-tri">585.5</div>
+                <p>de 1000 pontos</p>
+            </div>
+
+            <!-- PROBABILIDADE DA META -->
+            <div class="card-tri card-info-tri">
+                <div class="cabecalho-card-info">
+                    <div class="icone-info-tri"><i class="fa-solid fa-bullseye"></i></div>
+                    <h3>Probabilidade de atingir a meta</h3>
+                </div>
+                <div class="conteudo-probabilidade">
+                    <div class="circulo-porcentagem">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path id="circleFill" class="circle" stroke-dasharray="12, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <span id="textoPorcentagemProb">12%</span>
+                    </div>
+                    <p>Para sua meta de <strong id="textoMetaInfo">800</strong> pontos</p>
+                </div>
+            </div>
+
+            <!-- COMPARAÇÃO COM MÉDIAS -->
+            <div class="card-tri card-info-tri">
+                <div class="cabecalho-card-info">
+                    <div class="icone-info-tri"><i class="fa-solid fa-chart-simple"></i></div>
+                    <h3>Comparação com médias anteriores</h3>
+                </div>
+                <p id="textoComparacao" class="texto-descricao-tri">
+                    Sua pontuação está próxima à média nacional histórica para esse volume de acertos, embora a consistência nas questões fáceis seja um ponto positivo para o cálculo da TRI.
+                </p>
+            </div>
+
+            <!-- RECOMENDAÇÕES -->
+            <div class="card-tri card-info-tri">
+                <div class="cabecalho-card-info">
+                    <div class="icone-info-tri"><i class="fa-regular fa-lightbulb"></i></div>
+                    <h3>Recomendações de estudo</h3>
+                </div>
+                <p id="textoRecomendacao" class="texto-descricao-tri">
+                    Para atingir 800 pontos, é necessário elevar o número de acertos para a faixa de 38 a 42 questões. Foque em interpretação de texto intensiva, análise de gêneros textuais e garanta que não haja erros em questões fáceis, pois isso desvaloriza suas notas nas questões difíceis.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script src="tri.js"></script>
+</body>
+</html>

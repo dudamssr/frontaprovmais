@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprov+ Nova Senha</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <main class="pagina-login">
+        <section class="card-login">
+
+            <div class="perfil">
+                <img src="images/iconlogo.png" alt="Ícone de segurança" id="fotoPerfil">
+            </div>
+
+            <div class="cabecalho">
+                <h1>New password</h1>
+                <p>Enter your new password below</p>
+            </div>
+
+            <form id="formRedefinirSenha">
+                <div class="campo">
+                    <label for="novaSenha">New Password</label>
+                    <div class="campo-senha">
+                        <input type="password" id="novaSenha" name="novaSenha" placeholder="••••••••" required>
+                        <button type="button" class="mostrar-senha" id="mostrarNova">Mostrar</button>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="confirmaSenha">Confirm Password</label>
+                    <div class="campo-senha">
+                        <input type="password" id="confirmaSenha" name="confirmaSenha" placeholder="••••••••" required>
+                        <button type="button" class="mostrar-senha" id="mostrarConfirma">Mostrar</button>
+                    </div>
+                </div>
+
+                <div id="mensagem" class="mensagem"></div>
+
+                <button type="submit" class="botao-login">Reset password</button>
+            </form>
+
+        </section>
+    </main>
+
+    <script src="redefinir.js"></script>
+</body>
+</html>

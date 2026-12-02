@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprov+ | Conteúdo</title>
+
+    <link rel="icon" type="image/png" href="./images/iconlogo.png">
+    <link rel="stylesheet" href="conteudo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="inicio.html" class="logo-area">
+            <img src="./images/iconlogo.png" alt="Aprov+">
+            <span>Aprov+</span>
+        </a>
+
+        <div class="menu">
+            <a href="inicio.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+
+            <a href="materias.html" class="ativo">
+                <i class="fa-solid fa-book"></i>
+                <span>Matérias</span>
+            </a>
+
+            <a href="banco.html">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Banco de questões</span>
+            </a>
+
+            <a href="simulados.html">
+                <i class="fa-solid fa-file-circle-check"></i>
+                <span>Simulados</span>
+            </a>
+
+            <a href="flashcards.html">
+                <i class="fa-solid fa-clone"></i>
+                <span>Flashcards</span>
+            </a>
+
+            <a href="agenda.html">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Agenda</span>
+            </a>
+
+            <a href="redacao.html">
+                <i class="fa-solid fa-pen-nib"></i>
+                <span>Redação</span>
+            </a>
+
+            <a href="tri.html">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>TRI</span>
+            </a>
+
+            <a href="ia.html" class="menu-ia">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>IA</span>
+                <small>1</small>
+            </a>
+        </div>
+
+        <div class="usuario-area">
+            <div class="usuario">
+                <div class="usuario-icone">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <span id="nomeUsuario">Usuário</span>
+            </div>
+
+            <button id="botaoSair" type="button" aria-label="Sair">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="pagina">
+
+        <a href="materias.html" id="linkVoltarMateria" class="voltar">
+            <i class="fa-solid fa-arrow-left"></i>
+            Voltar para a matéria
+        </a>
+
+        <div id="mensagemErro" class="mensagem-erro" hidden></div>
+
+        <section class="banner-conteudo">
+            <div class="icone-conteudo" id="iconeConteudo">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+
+            <div class="informacoes-conteudo">
+                <span id="areaConteudo" class="area">Carregando...</span>
+                <h1 id="tituloConteudo">Carregando conteúdo...</h1>
+                <p id="descricaoConteudo">Aguarde enquanto buscamos as informações.</p>
+
+                <div class="materia-nome">
+                    <i class="fa-solid fa-book"></i>
+                    <span id="nomeMateria">Carregando...</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="conteudo-principal">
+
+            <article class="card-estudo">
+                <div class="titulo-card">
+                    <div class="icone-card">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <div>
+                        <span>MATERIAL DE ESTUDO</span>
+                        <h2>Resumo</h2>
+                    </div>
+                </div>
+
+                <div id="textoResumo" class="texto">
+                    Carregando resumo...
+                </div>
+            </article>
+
+            <article class="card-estudo">
+                <div class="titulo-card">
+                    <div class="icone-card">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+
+                    <div>
+                        <span>PARA FIXAR</span>
+                        <h2>Como estudar este conteúdo</h2>
+                    </div>
+                </div>
+
+                <div class="dicas">
+                    <div class="dica">
+                        <div class="numero-dica">01</div>
+                        <div>
+                            <strong>Leia o resumo</strong>
+                            <p>Leia com calma e tente entender os principais conceitos.</p>
+                        </div>
+                    </div>
+
+                    <div class="dica">
+                        <div class="numero-dica">02</div>
+                        <div>
+                            <strong>Revise os pontos principais</strong>
+                            <p>Volte nas partes que você teve mais dificuldade.</p>
+                        </div>
+                    </div>
+
+                    <div class="dica">
+                        <div class="numero-dica">03</div>
+                        <div>
+                            <strong>Faça os exercícios</strong>
+                            <p>Pratique para verificar o que você aprendeu.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card-conclusao">
+                <div class="conclusao-icone">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div class="conclusao-texto">
+                    <span>FINALIZE SEU ESTUDO</span>
+                    <h2>Terminou de estudar?</h2>
+                    <p>Marque este conteúdo como concluído para liberar os exercícios.</p>
+                </div>
+
+                <button id="botaoConcluir" type="button" disabled>
+                    <i class="fa-solid fa-check"></i>
+                    Marcar como concluído
+                </button>
+            </article>
+
+            <article class="card-exercicios">
+                <div class="exercicios-icone">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+
+                <div class="exercicios-texto">
+                    <span>PRATIQUE</span>
+                    <h2>Teste seus conhecimentos</h2>
+                    <p>Depois de estudar, faça exercícios para testar seu aprendizado.</p>
+                </div>
+
+                <button id="botaoPraticar" type="button" disabled>
+                    Fazer exercícios
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </article>
+
+        </section>
+    </main>
+
+    <script src="conteudo.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área administrativa | Aprov+</title>
+    <link rel="stylesheet" href="admin-login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <main class="pagina-admin">
+        <div class="login-card">
+
+            <a href="perfil.html" class="voltar">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar ao perfil
+            </a>
+
+            <div class="icone-admin">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <h1>Área do administrador</h1>
+            <p class="subtitulo">
+                Informe o código de administrador para liberar o painel de cadastro de conteúdo.
+            </p>
+
+            <form id="formAdmin">
+                <label for="senhaAdmin">Código de administrador</label>
+
+                <div class="campo-senha">
+                    <i class="fa-solid fa-shield-check"></i>
+                    <input
+                        type="password"
+                        id="senhaAdmin"
+                        placeholder="Digite o código de administrador"
+                        required
+                    >
+                    <button type="button" id="mostrarSenha" aria-label="Mostrar senha">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+
+                <p id="mensagem" class="mensagem"></p>
+
+                <button type="submit" class="botao-entrar" id="botaoEntrar">
+                    <span>Acessar painel</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="aviso">
+                <i class="fa-solid fa-lock"></i>
+                Apenas administradores possuem este código.
+            </div>
+
+        </div>
+    </main>
+
+    <script src="admin-login.js"></script>
+</body>
+</html>

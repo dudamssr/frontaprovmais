@@ -1,0 +1,479 @@
+
+/* =========================
+   CONTAINER GERAL
+========================= */
+
+.conteudo-tri {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 35px 25px 80px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================
+   CABEÇALHO DA PÁGINA TRI
+========================= */
+
+.cabecalho-tri {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 25px;
+    padding: 30px 34px;
+    background: linear-gradient(110deg, #e5f1fc, #f8fbff);
+    border: 1px solid #d8e6f4;
+    border-radius: 18px;
+}
+
+.texto-cabecalho-tri {
+    flex: 1;
+    min-width: 0;
+}
+
+.etiqueta-tri {
+    display: block;
+    color: #2457c5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 9px;
+}
+
+.cabecalho-tri h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #12315b;
+    margin-bottom: 10px;
+}
+
+.cabecalho-tri p {
+    font-size: 14px;
+    color: #6d7e94;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.icone-cabecalho-tri {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 76px;
+    height: 76px;
+    border-radius: 20px;
+    background: white;
+    color: #3972b2;
+    font-size: 31px;
+    box-shadow: 0 6px 20px rgba(36, 87, 197, .06);
+}
+
+/* =========================
+   GRID PRINCIPAL EM 2 COLUNAS
+========================= */
+
+.grid-tri {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.card-tri {
+    background: white;
+    border: 1px solid #d8e6f4;
+    border-radius: 18px;
+    padding: 28px;
+}
+
+.subtitulo-tri {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.icone-box-tri {
+    width: 38px;
+    height: 38px;
+    background: #e8f3fd;
+    color: #2b62b7;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.subtitulo-tri h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #12315b;
+}
+
+/* =========================
+   FORMULÁRIO / SLIDERS
+========================= */
+
+.grupo-campo {
+    margin-bottom: 22px;
+}
+
+.label-campo {
+    display: block;
+    font-size: 12px;
+    color: #6d7e94;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.grid-areas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.btn-area {
+    background: white;
+    border: 1px solid #d8e6f4;
+    border-radius: 14px;
+    padding: 14px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #12315b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-area:hover {
+    border-color: #2b62b7;
+}
+
+.btn-area.ativo {
+    border-color: #2b62b7;
+    background: #f0f6ff;
+    color: #2b62b7;
+    box-shadow: 0 0 0 1px #2b62b7;
+}
+
+.grupo-slider {
+    margin-bottom: 22px;
+}
+
+.linha-label-slider {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #6d7e94;
+    margin-bottom: 8px;
+}
+
+.linha-label-slider strong {
+    font-size: 15px;
+    color: #12315b;
+}
+
+/* DIFICULDADES TRÊS COLUNAS */
+
+.grupo-dificuldades {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.lbl-dif {
+    font-size: 12px;
+    color: #6d7e94;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.lbl-dif strong {
+    color: #12315b;
+}
+
+/* =========================
+   ESTILIZAÇÃO DOS SLIDERS
+========================= */
+
+.slider-input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 5px;
+    outline: none;
+    background: #eaf1f8;
+}
+
+.slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.slider-azul::-webkit-slider-thumb {
+    background: #2b62b7;
+}
+
+.slider-verde::-webkit-slider-thumb {
+    background: #22c55e;
+}
+
+.slider-azul-escuro::-webkit-slider-thumb {
+    background: #2f5f9e;
+}
+
+.slider-vermelho::-webkit-slider-thumb {
+    background: #ef4444;
+}
+
+/* =========================
+   BOTÃO CALCULAR TRI
+========================= */
+
+.btn-calcular-tri {
+    width: 100%;
+    background: #2b558c;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-calcular-tri:hover {
+    background: #1f4270;
+}
+
+/* =========================
+   PAINEL DIREITO: INICIAL
+========================= */
+
+.wrapper-grafico {
+    height: 250px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.legenda-inicial {
+    text-align: center;
+    font-size: 13px;
+    color: #6d7e94;
+}
+
+/* =========================
+   PAINEL DIREITO: RESULTADO
+========================= */
+
+.painel-resultado-estado {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.card-nota-tri {
+    background: #2b558c;
+    color: white;
+    border-radius: 18px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.icone-nota-tri {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.card-nota-tri span {
+    font-size: 13px;
+    opacity: 0.9;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.valor-nota-tri {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.card-nota-tri p {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-top: 6px;
+}
+
+.card-info-tri {
+    padding: 20px 24px;
+}
+
+.cabecalho-card-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.icone-info-tri {
+    color: #2b62b7;
+    font-size: 16px;
+}
+
+.cabecalho-card-info h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #12315b;
+}
+
+.conteudo-probabilidade {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.circulo-porcentagem {
+    width: 60px;
+    height: 60px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.circular-chart {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.circle-bg {
+    fill: none;
+    stroke: #edf2f7;
+    stroke-width: 3.8;
+}
+
+.circle {
+    fill: none;
+    stroke-width: 3.8;
+    stroke-linecap: round;
+    stroke: #2b62b7;
+    transition: stroke-dasharray 0.5s ease;
+}
+
+.circulo-porcentagem span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 13px;
+    font-weight: 700;
+    color: #12315b;
+}
+
+.conteudo-probabilidade p {
+    font-size: 13px;
+    color: #6d7e94;
+}
+
+.conteudo-probabilidade strong {
+    color: #2b62b7;
+}
+
+.texto-descricao-tri {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.5;
+}
+
+/* =========================
+   INDICADOR DE ACERTOS TOTAIS
+========================= */
+
+.barra-total {
+    width: 100%;
+    height: 8px;
+    background: #eaf1f8;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progressoAcertosTotais {
+    width: 0%;
+    height: 100%;
+    background: #2b62b7;
+    border-radius: 10px;
+    transition: width 0.2s ease;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 900px) {
+    .grid-tri {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .cabecalho-tri {
+        padding: 23px 19px;
+        gap: 15px;
+    }
+
+    .cabecalho-tri h1 {
+        font-size: 25px;
+    }
+
+    .cabecalho-tri p {
+        font-size: 12px;
+    }
+
+    .icone-cabecalho-tri {
+        width: 50px;
+        height: 50px;
+        border-radius: 13px;
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 390px) {
+    .cabecalho-tri {
+        padding: 20px 14px;
+        gap: 10px;
+    }
+
+    .cabecalho-tri h1 {
+        font-size: 22px;
+    }
+
+    .cabecalho-tri p {
+        font-size: 11px;
+    }
+
+    .icone-cabecalho-tri {
+        width: 44px;
+        height: 44px;
+        font-size: 19px;
+    }
+}

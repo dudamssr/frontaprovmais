@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aprov+ | Matéria</title>
+
+    <link rel="icon" type="image/png" href="./images/iconlogo.png">
+    <link rel="stylesheet" href="./materia.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="inicio.html" class="logo-link">
+            <img src="./images/iconlogo.png" class="logo" alt="Aprov+">
+        </a>
+
+        <nav class="menu">
+
+            <a href="inicio.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+
+            <a href="materias.html" class="menu-item ativo">
+                <i class="fa-solid fa-book"></i>
+                <span>Matérias</span>
+            </a>
+
+            <a href="banco.html" class="menu-item">
+                <i class="fa-solid fa-circle-question"></i>
+                <span>Banco de questões</span>
+            </a>
+
+            <a href="simulados.html" class="menu-item">
+                <i class="fa-solid fa-clipboard"></i>
+                <span>Simulados</span>
+            </a>
+
+            <a href="flashcards.html" class="menu-item">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Flashcards</span>
+            </a>
+
+            <a href="agenda.html" class="menu-item">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Agenda</span>
+            </a>
+
+            <a href="redacao.html" class="menu-item">
+                <i class="fa-solid fa-pen"></i>
+                <span>Redação</span>
+            </a>
+
+            <a href="tri.html" class="menu-item">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>TRI</span>
+            </a>
+
+            <a href="ia.html" class="menu-item menu-ia">
+                <span class="icone-ia">
+                    <i class="fa-brands fa-openai"></i>
+                    <b>1</b>
+                </span>
+                <span>IA</span>
+            </a>
+
+            <a href="perfil.html" class="menu-item">
+                <i class="fa-solid fa-circle-user"></i>
+                <span>Perfil</span>
+            </a>
+
+        </nav>
+
+        <div class="usuario">
+
+            <div class="usuario-info">
+
+                <i class="fa-solid fa-circle-user"></i>
+
+                <div class="dados-usuario">
+                    <strong id="nomeUsuario">Usuário</strong>
+                    <span>Estudante</span>
+                </div>
+
+            </div>
+
+            <button class="botao-sair" id="botaoSair">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="conteudo">
+
+        <a href="materias.html" class="voltar">
+            <i class="fa-solid fa-arrow-left"></i>
+            Voltar para matérias
+        </a>
+
+
+        <section class="banner">
+
+            <div class="banner-icone" id="iconeMateria">
+                <i class="fa-solid fa-book"></i>
+            </div>
+
+            <div class="banner-info">
+
+                <span id="areaMateria" class="area">
+                    Carregando...
+                </span>
+
+                <h1 id="tituloMateria">
+                    Carregando...
+                </h1>
+
+                <p id="descricaoMateria">
+                    Carregando...
+                </p>
+
+                <div class="progresso">
+
+                    <div class="progresso-topo">
+
+                        <span>Seu progresso</span>
+
+                        <strong id="porcentagemProgresso">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="barra">
+                        <div id="barraProgresso"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="contador">
+
+                <i class="fa-solid fa-book-open"></i>
+
+                <strong id="quantidadeConteudos">
+                    0
+                </strong>
+
+                <span>conteúdos</span>
+
+            </div>
+
+        </section>
+
+
+        <section class="conteudos">
+
+            <div class="cabecalho">
+
+                <div class="titulo-secao">
+
+                    <span>APRENDA NO SEU RITMO</span>
+
+                    <h2>Conteúdos da matéria</h2>
+
+                    <p>
+                        Escolha um conteúdo para começar seus estudos.
+                    </p>
+
+                </div>
+
+                <div class="filtros">
+
+                    <button
+                        class="filtro ativo"
+                        data-filtro="todos"
+                        type="button"
+                    >
+                        Todos
+                    </button>
+
+                    <button
+                        class="filtro"
+                        data-filtro="pendente"
+                        type="button"
+                    >
+                        Pendentes
+                    </button>
+
+                    <button
+                        class="filtro"
+                        data-filtro="concluido"
+                        type="button"
+                    >
+                        Concluídos
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div id="listaConteudos" class="lista">
+
+                <div class="carregando">
+
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+
+                    <p>
+                        Buscando conteúdos...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="semConteudos" class="vazio">
+
+                <div class="vazio-icone">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <h3>
+                    Nenhum conteúdo encontrado
+                </h3>
+
+                <p>
+                    Essa matéria ainda não possui conteúdos cadastrados.
+                </p>
+
+                <a href="materias.html">
+                    Voltar para matérias
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="./materia.js"></script>
+
+</body>
+
+</html>

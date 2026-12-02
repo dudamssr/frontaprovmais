@@ -1,0 +1,679 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f5f9fe;
+    color:#12315b;
+}
+
+.navbar{
+    width:100%;
+    min-height:76px;
+    background:white;
+    border-bottom:1px solid #e2ebf5;
+    display:flex;
+    align-items:center;
+    padding:0 32px;
+    gap:30px;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.logo-link{
+    display:flex;
+    align-items:center;
+    flex-shrink:0;
+}
+
+.logo{
+    width:48px;
+    height:48px;
+    object-fit:contain;
+}
+
+.menu{
+    flex:1;
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.menu-item{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding:10px 11px;
+    border-radius:8px;
+    color:#63748b;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:600;
+    white-space:nowrap;
+    transition:.2s;
+}
+
+.menu-item:hover,
+.menu-item.ativo{
+    background:#eaf3ff;
+    color:#2457c5;
+}
+
+.icone-ia{
+    position:relative;
+}
+
+.icone-ia b{
+    position:absolute;
+    top:-8px;
+    right:-8px;
+    background:#2457c5;
+    color:white;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    font-size:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.usuario{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex-shrink:0;
+}
+
+.usuario-info{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.usuario-info > i{
+    font-size:30px;
+    color:#6b8fc0;
+}
+
+.dados-usuario{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+
+.dados-usuario strong{
+    font-size:12px;
+    color:#12315b;
+}
+
+.dados-usuario span{
+    font-size:10px;
+    color:#8998aa;
+}
+
+.botao-sair{
+    border:none;
+    background:transparent;
+    color:#7890aa;
+    cursor:pointer;
+    width:32px;
+    height:32px;
+    border-radius:8px;
+    transition:.2s;
+}
+
+.botao-sair:hover{
+    background:#edf4fb;
+}
+
+
+/* =========================
+   CONTEÚDO
+========================= */
+
+.conteudo{
+    width:100%;
+    max-width:1670px;
+    margin:auto;
+    padding:38px 50px 70px;
+}
+
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.cabecalho-pagina{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    margin-bottom:30px;
+}
+
+.etiqueta,
+.titulo-pequeno{
+    display:block;
+    color:#5d82ae;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1px;
+    margin-bottom:8px;
+}
+
+.cabecalho-pagina h1{
+    font-size:34px;
+    font-weight:700;
+    color:#12315b;
+    margin-bottom:8px;
+}
+
+.cabecalho-pagina p{
+    font-size:14px;
+    color:#6d7e94;
+}
+
+.data-atual{
+    padding:11px 16px;
+    background:white;
+    border:1px solid #d8e6f4;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:600;
+    color:#758498;
+}
+
+
+/* =========================
+   CARDS DE PROGRESSO
+========================= */
+
+.cards-progresso{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.card-progresso{
+    min-height:105px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:20px;
+    background:white;
+    border:1px solid #d8e6f4;
+    border-radius:16px;
+    transition:.2s;
+}
+
+.card-progresso:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 22px rgba(39,83,130,.07);
+}
+
+.icone-progresso{
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    background:#e8f3fd;
+    color:#3972b2;
+    border-radius:13px;
+    font-size:19px;
+}
+
+.card-progresso div:last-child{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.card-progresso span{
+    font-size:11px;
+    color:#6d7e94;
+}
+
+.card-progresso strong{
+    font-size:23px;
+    color:#12315b;
+}
+
+
+/* =========================
+   CARD GERAL
+========================= */
+
+.card{
+    background:white;
+    border:1px solid #d8e6f4;
+    border-radius:18px;
+    padding:25px;
+}
+
+.grafico-card{
+    margin-bottom:25px;
+}
+
+.cabecalho-card{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.cabecalho-card h2{
+    font-size:20px;
+    font-weight:700;
+    color:#12315b;
+}
+
+.cabecalho-card a{
+    font-size:12px;
+    font-weight:700;
+    color:#3268a8;
+    text-decoration:none;
+}
+
+.cabecalho-card a:hover{
+    text-decoration:underline;
+}
+
+
+/* =========================
+   FILTROS
+========================= */
+
+.filtros{
+    display:flex;
+    align-items:center;
+    gap:4px;
+    padding:4px;
+    background:#f1f5f9;
+    border-radius:9px;
+}
+
+.filtro{
+    border:0;
+    background:transparent;
+    padding:8px 12px;
+    border-radius:6px;
+    font-size:11px;
+    font-weight:600;
+    color:#8290a2;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.filtro:hover{
+    color:#2457c5;
+}
+
+.filtro.ativo{
+    background:white;
+    color:#2457c5;
+    box-shadow:0 1px 4px rgba(16,47,85,.07);
+}
+
+
+/* =========================
+   GRÁFICO
+========================= */
+
+.grafico{
+    width:100%;
+    height:280px;
+}
+
+
+/* =========================
+   GRIDS
+========================= */
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    margin-bottom:25px;
+}
+
+
+/* =========================
+   MATÉRIAS
+========================= */
+
+.materias{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.materia{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.materia-icon{
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    background:#e8f3fd;
+    color:#3972b2;
+    border-radius:13px;
+    font-size:18px;
+}
+
+.materia-info{
+    flex:1;
+}
+
+.materia-info strong{
+    display:block;
+    font-size:14px;
+    color:#12315b;
+    margin-bottom:5px;
+}
+
+.materia-info span{
+    display:block;
+    font-size:11px;
+    color:#6d7e94;
+    margin-bottom:9px;
+}
+
+.barra{
+    height:7px;
+    background:#edf2f5;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.barra i{
+    display:block;
+    height:100%;
+    background:linear-gradient(90deg,#386cae,#76a9db);
+    border-radius:10px;
+}
+
+.materia-info small{
+    display:block;
+    font-size:10px;
+    color:#8c9bad;
+    margin-top:5px;
+}
+
+
+/* =========================
+   AGENDA
+========================= */
+
+.eventos{
+    display:flex;
+    flex-direction:column;
+    gap:17px;
+}
+
+.evento{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.data-evento{
+    width:50px;
+    height:53px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    background:#e8f3fd;
+    border-radius:11px;
+}
+
+.data-evento strong{
+    font-size:18px;
+    line-height:18px;
+    color:#3268a8;
+}
+
+.data-evento span{
+    font-size:9px;
+    font-weight:800;
+    color:#5d82ae;
+}
+
+.evento>div:last-child{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.evento strong{
+    font-size:13px;
+    color:#12315b;
+}
+
+.evento span{
+    font-size:10px;
+    color:#8290a2;
+}
+
+
+/* =========================
+   LISTAS
+========================= */
+
+.lista{
+    display:flex;
+    flex-direction:column;
+}
+
+.linha{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:15px 0;
+    border-bottom:1px solid #edf1f4;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.2s;
+}
+
+.linha a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.linha:last-child{
+    border-bottom:0;
+}
+
+.linha-icon{
+    width:44px;
+    height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    background:#e8f3fd;
+    color:#3972b2;
+    border-radius:12px;
+    font-size:17px;
+}
+
+.linha-icon.redacao{
+    background:#edf4ff;
+    color:#3972b2;
+}
+
+.linha-info{
+    flex:1;
+    min-width:0;
+}
+
+.linha-info strong{
+    display:block;
+    font-size:13px;
+    color:#12315b;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.linha-info span{
+    display:block;
+    font-size:10px;
+    color:#8290a2;
+    margin-top:4px;
+}
+
+.resultado,
+.nota{
+    text-align:right;
+}
+
+.resultado strong,
+.nota strong{
+    display:block;
+    font-size:16px;
+    color:#2457c5;
+}
+
+.resultado span,
+.nota span{
+    font-size:9px;
+    color:#8290a2;
+}
+
+.nota strong{
+    color:#12315b;
+}
+
+.pendente{
+    color:#5d82ae!important;
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media(max-width:1250px){
+
+    .menu-item span{
+        display:none;
+    }
+
+    .menu-item{
+        padding:10px;
+    }
+
+    .navbar{
+        gap:15px;
+    }
+
+    .cards-progresso{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .navbar{
+        min-height:64px;
+        padding:0 15px;
+    }
+
+    .logo{
+        width:42px;
+        height:42px;
+    }
+
+    .menu{
+        display:none;
+    }
+
+    .usuario{
+        margin-left:auto;
+    }
+
+    .dados-usuario{
+        display:none;
+    }
+
+    .conteudo{
+        padding:28px 18px 50px;
+    }
+
+    .cabecalho-pagina{
+        align-items:flex-start;
+        flex-direction:column;
+        gap:12px;
+    }
+
+    .cabecalho-pagina h1{
+        font-size:28px;
+    }
+
+    .cabecalho-pagina p{
+        font-size:12px;
+    }
+
+    .cards-progresso{
+        grid-template-columns:1fr 1fr;
+        gap:12px;
+    }
+
+    .card-progresso{
+        min-height:90px;
+        padding:15px;
+    }
+
+    .icone-progresso{
+        width:42px;
+        height:42px;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+    .grafico{
+        height:220px;
+    }
+
+    .filtros{
+        display:none;
+    }
+
+}
+
+
+@media(max-width:390px){
+
+    .cards-progresso{
+        grid-template-columns:1fr;
+    }
+
+    .card-progresso{
+        min-height:82px;
+    }
+
+}

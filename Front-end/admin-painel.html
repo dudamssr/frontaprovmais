@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel Administrativo | Aprov+</title>
+    <link rel="icon" type="image/png" href="./images/iconlogo.png">
+    <link rel="stylesheet" href="./admin-painel.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="inicio.html" class="logo-link">
+        <img src="./images/iconlogo.png" class="logo" alt="Aprov+">
+    </a>
+
+    <nav class="menu">
+
+        <a href="inicio.html" class="menu-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Início</span>
+        </a>
+
+        <a href="materias.html" class="menu-item">
+            <i class="fa-solid fa-book"></i>
+            <span>Matérias</span>
+        </a>
+
+        <a href="banco.html" class="menu-item">
+            <i class="fa-solid fa-circle-question"></i>
+            <span>Banco de questões</span>
+        </a>
+
+        <a href="simulados.html" class="menu-item">
+            <i class="fa-solid fa-clipboard"></i>
+            <span>Simulados</span>
+        </a>
+
+        <a href="flashcards.html" class="menu-item">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Flashcards</span>
+        </a>
+
+        <a href="agenda.html" class="menu-item">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Agenda</span>
+        </a>
+
+        <a href="redacao.html" class="menu-item">
+            <i class="fa-solid fa-pen-nib"></i>
+            <span>Redação</span>
+        </a>
+
+        <a href="tri.html" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>TRI</span>
+        </a>
+
+        <a href="ia.html" class="menu-item menu-ia">
+            <span class="icone-ia">
+                <i class="fa-brands fa-openai"></i>
+                <b>1</b>
+            </span>
+            <span>IA</span>
+        </a>
+
+        <a href="perfil.html" class="menu-item">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>Perfil</span>
+        </a>
+
+    </nav>
+
+    <div class="usuario">
+
+        <div class="usuario-info">
+            <i class="fa-solid fa-user-shield"></i>
+
+            <div class="dados-usuario">
+                <strong>Administrador</strong>
+                <span>Painel administrativo</span>
+            </div>
+        </div>
+
+        <button class="botao-sair" id="btnSair" type="button" title="Sair">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="conteudo">
+
+    <!-- BANNER ADMINISTRATIVO -->
+
+    <section class="banner-perfil">
+
+        <div class="banner-esquerda">
+
+            <div class="avatar-perfil">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div class="informacoes-banner">
+
+                <span class="etiqueta-banner">
+                    ÁREA RESTRITA
+                </span>
+
+                <h1>Painel administrativo</h1>
+
+                <p>Gerencie os conteúdos da plataforma Aprov+</p>
+
+                <div class="dados-banner">
+
+                    <div class="dado-banner">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Área do administrador</span>
+                    </div>
+
+                    <div class="dado-banner">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Acesso autorizado</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="pontos-banner">
+
+            <span class="pontos-label">APROV+</span>
+
+            <div class="pontos-numero">
+                <i class="fa-solid fa-shield-halved"></i>
+                <strong>ADMIN</strong>
+            </div>
+
+            <span class="pontos-texto">
+                Gerenciamento da plataforma
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUÇÃO -->
+
+    <section class="introducao-admin">
+
+        <span class="titulo-pequeno">GERENCIAMENTO</span>
+
+        <h1>O que deseja administrar?</h1>
+
+        <p>
+            Selecione uma área para cadastrar e organizar os conteúdos do Aprov+.
+        </p>
+
+    </section>
+
+
+    <!-- CARDS DE NAVEGAÇÃO -->
+
+    <section class="cards-admin">
+
+        <button class="card-admin card-questoes" type="button" data-tab="questoes">
+
+            <div class="card-admin-icone">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+
+            <div class="card-admin-texto">
+                <h3>Questões</h3>
+                <p>Cadastre questões e alternativas para o banco de questões.</p>
+            </div>
+
+            <i class="fa-solid fa-arrow-right card-admin-seta"></i>
+
+        </button>
+
+
+        <button class="card-admin card-flashcards" type="button" data-tab="flashcards">
+
+            <div class="card-admin-icone">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+
+            <div class="card-admin-texto">
+                <h3>Flashcards</h3>
+                <p>Adicione perguntas e respostas para os estudos.</p>
+            </div>
+
+            <i class="fa-solid fa-arrow-right card-admin-seta"></i>
+
+        </button>
+
+
+        <button class="card-admin card-materias" type="button" data-tab="materias">
+
+            <div class="card-admin-icone">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+
+            <div class="card-admin-texto">
+                <h3>Matérias</h3>
+                <p>Cadastre matérias e conteúdos para a plataforma.</p>
+            </div>
+
+            <i class="fa-solid fa-arrow-right card-admin-seta"></i>
+
+        </button>
+
+    </section>
+
+
+    <!-- ÁREA DE GERENCIAMENTO -->
+
+    <section class="area-gerenciamento">
+
+        <div class="gerenciamento-topo">
+
+            <div>
+                <span class="titulo-pequeno">ÁREA ADMINISTRATIVA</span>
+                <h2>Gerenciar conteúdos</h2>
+            </div>
+
+        </div>
+
+
+        <!-- ABAS -->
+
+        <div class="abas-admin">
+
+            <button class="aba-admin ativa" type="button" data-tab="questoes">
+                <i class="fa-solid fa-circle-question"></i>
+                Questões
+            </button>
+
+            <button class="aba-admin" type="button" data-tab="flashcards">
+                <i class="fa-solid fa-layer-group"></i>
+                Flashcards
+            </button>
+
+            <button class="aba-admin" type="button" data-tab="materias">
+                <i class="fa-solid fa-book"></i>
+                Matérias
+            </button>
+
+        </div>
+
+
+        <div class="conteudo-aba-admin">
+
+
+            <!-- PAINEL DE QUESTÕES -->
+
+            <div class="painel-aba ativo" id="painel-questoes">
+
+                <div class="painel-titulo">
+
+                    <div class="painel-titulo-icone">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+
+                    <div>
+                        <h2>Cadastrar questão</h2>
+                        <p>Preencha os dados para adicionar uma nova questão.</p>
+                    </div>
+
+                </div>
+
+
+                <form id="formQuestao">
+
+                    <div class="form-grid">
+
+                        <div class="campo-admin">
+                            <label for="questaoMateria">Matéria</label>
+
+                            <select id="questaoMateria" required>
+                                <option value="">Selecione uma matéria</option>
+                            </select>
+                        </div>
+
+
+                        <div class="campo-admin">
+                            <label for="questaoConteudo">Conteúdo</label>
+
+                            <select id="questaoConteudo" required>
+                                <option value="">Selecione um conteúdo</option>
+                            </select>
+                        </div>
+
+
+                        <div class="campo-admin">
+                            <label for="questaoDificuldade">Dificuldade</label>
+
+                            <select id="questaoDificuldade" required>
+                                <option value="">Selecione a dificuldade</option>
+                                <option value="Fácil">Fácil</option>
+                                <option value="Média">Média</option>
+                                <option value="Difícil">Difícil</option>
+                            </select>
+                        </div>
+
+
+                        <div class="campo-admin">
+                            <label for="questaoArea">Área do conhecimento</label>
+
+                            <select id="questaoArea" required>
+                                <option value="">Selecione a área</option>
+                                <option value="Linguagens">Linguagens</option>
+                                <option value="Matemática">Matemática</option>
+                                <option value="Ciências Humanas">Ciências Humanas</option>
+                                <option value="Ciências da Natureza">Ciências da Natureza</option>
+                            </select>
+                        </div>
+
+
+                        <div class="campo-admin">
+                            <label for="questaoAno">Ano</label>
+
+                            <input
+                                type="text"
+                                id="questaoAno"
+                                placeholder="Ex: 2025"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <div class="campo-admin">
+                        <label for="questaoEnunciado">Enunciado da questão</label>
+
+                        <textarea
+                            id="questaoEnunciado"
+                            rows="5"
+                            placeholder="Digite o enunciado completo da questão..."
+                            required
+                        ></textarea>
+                    </div>
+
+
+                    <div class="campo-admin">
+
+                        <label>Alternativas</label>
+
+                        <div class="alternativas-admin">
+
+                            <input type="text" id="alternativaA" placeholder="Alternativa A" required>
+                            <input type="text" id="alternativaB" placeholder="Alternativa B" required>
+                            <input type="text" id="alternativaC" placeholder="Alternativa C" required>
+                            <input type="text" id="alternativaD" placeholder="Alternativa D" required>
+                            <input type="text" id="alternativaE" placeholder="Alternativa E" required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="campo-admin">
+                        <label for="questaoGabarito">Alternativa correta</label>
+
+                        <select id="questaoGabarito" required>
+                            <option value="">Selecione o gabarito</option>
+                            <option value="A">Alternativa A</option>
+                            <option value="B">Alternativa B</option>
+                            <option value="C">Alternativa C</option>
+                            <option value="D">Alternativa D</option>
+                            <option value="E">Alternativa E</option>
+                        </select>
+                    </div>
+
+
+                    <div class="mensagem-admin" id="mensagemQuestao"></div>
+
+
+                    <div class="acoes-formulario">
+
+                        <button type="reset" class="botao-limpar">
+                            <i class="fa-solid fa-eraser"></i>
+                            Limpar
+                        </button>
+
+                        <button type="submit" class="botao-salvar">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Cadastrar questão
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- PAINEL DE FLASHCARDS -->
+
+            <div class="painel-aba" id="painel-flashcards">
+
+                <div class="painel-titulo">
+
+                    <div class="painel-titulo-icone">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <div>
+                        <h2>Cadastrar flashcard</h2>
+                        <p>Crie cartões de perguntas e respostas para os estudantes.</p>
+                    </div>
+
+                </div>
+
+
+                <form id="formFlashcard">
+
+                    <div class="form-grid">
+
+                        <div class="campo-admin">
+                            <label for="flashcardMateria">Matéria</label>
+
+                            <select id="flashcardMateria" required>
+                                <option value="">Selecione uma matéria</option>
+                            </select>
+                        </div>
+
+
+                        <div class="campo-admin">
+                            <label for="flashcardConteudo">Conteúdo</label>
+
+                            <select id="flashcardConteudo" required>
+                                <option value="">Selecione um conteúdo</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="campo-admin">
+                        <label for="flashcardFrente">Pergunta</label>
+
+                        <textarea
+                            id="flashcardFrente"
+                            rows="3"
+                            placeholder="Digite a pergunta do flashcard..."
+                            required
+                        ></textarea>
+                    </div>
+
+
+                    <div class="campo-admin">
+                        <label for="flashcardVerso">Resposta</label>
+
+                        <textarea
+                            id="flashcardVerso"
+                            rows="4"
+                            placeholder="Digite a resposta do flashcard..."
+                            required
+                        ></textarea>
+                    </div>
+
+
+                    <div class="mensagem-admin" id="mensagemFlashcard"></div>
+
+
+                    <div class="acoes-formulario">
+
+                        <button type="reset" class="botao-limpar">
+                            <i class="fa-solid fa-eraser"></i>
+                            Limpar
+                        </button>
+
+                        <button type="submit" class="botao-salvar">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Cadastrar flashcard
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- PAINEL DE MATÉRIAS -->
+
+            <div class="painel-aba" id="painel-materias">
+
+                <!-- CADASTRAR MATÉRIA -->
+
+                <div class="painel-titulo">
+
+                    <div class="painel-titulo-icone">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <div>
+                        <h2>Cadastrar matéria</h2>
+                        <p>Cadastre uma matéria separadamente, sem precisar adicionar conteúdos agora.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="bloco-cadastro-materia">
+
+                    <form id="formMateria">
+
+                        <div class="form-grid">
+
+                            <div class="campo-admin">
+                                <label for="materiaNome">Nome da matéria</label>
+
+                                <input
+                                    type="text"
+                                    id="materiaNome"
+                                    placeholder="Ex: Matemática"
+                                    required
+                                >
+                            </div>
+
+
+                            <div class="campo-admin">
+                                <label for="materiaCor">Cor da matéria</label>
+
+                                <input
+                                    type="color"
+                                    id="materiaCor"
+                                    value="#2457c5"
+                                >
+                            </div>
+
+                        </div>
+
+
+                        <div class="campo-admin">
+                            <label for="materiaDescricao">Descrição</label>
+
+                            <textarea
+                                id="materiaDescricao"
+                                rows="3"
+                                placeholder="Descreva brevemente a matéria..."
+                                required
+                            ></textarea>
+                        </div>
+
+
+                        <div class="mensagem-admin" id="mensagemMateria"></div>
+
+
+                        <div class="acoes-formulario">
+
+                            <button type="reset" class="botao-limpar">
+                                <i class="fa-solid fa-eraser"></i>
+                                Limpar
+                            </button>
+
+                            <button type="submit" class="botao-salvar">
+                                <i class="fa-solid fa-plus"></i>
+                                Cadastrar matéria
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- CADASTRAR CONTEÚDO SEPARADAMENTE -->
+
+                <div class="bloco-cadastro-aula">
+
+                    <div class="painel-titulo">
+
+                        <div class="painel-titulo-icone">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+
+                        <div>
+                            <h2>Cadastrar conteúdo</h2>
+                            <p>Escolha uma matéria existente e adicione um novo conteúdo a ela.</p>
+                        </div>
+
+                    </div>
+
+
+                    <form id="formConteudo">
+
+                        <div class="form-grid">
+
+                            <div class="campo-admin">
+                                <label for="conteudoMateria">Matéria</label>
+
+                                <select id="conteudoMateria" required>
+                                    <option value="">Selecione uma matéria</option>
+                                </select>
+                            </div>
+
+
+                            <div class="campo-admin">
+                                <label for="conteudoTitulo">Título do conteúdo</label>
+
+                                <input
+                                    type="text"
+                                    id="conteudoTitulo"
+                                    placeholder="Ex: Introdução à álgebra"
+                                    required
+                                >
+                            </div>
+
+
+                            <div class="campo-admin">
+                                <label for="conteudoDuracao">Duração</label>
+
+                                <input
+                                    type="text"
+                                    id="conteudoDuracao"
+                                    placeholder="Ex: 30 minutos"
+                                >
+                            </div>
+
+                        </div>
+
+
+                        <div class="campo-admin">
+                            <label for="conteudoTexto">Resumo do conteúdo</label>
+
+                            <textarea
+                                id="conteudoTexto"
+                                rows="4"
+                                placeholder="Descreva o conteúdo da aula..."
+                                required
+                            ></textarea>
+                        </div>
+
+
+                        <div class="mensagem-admin" id="mensagemConteudo"></div>
+
+
+                        <div class="acoes-formulario">
+
+                            <button type="reset" class="botao-limpar">
+                                <i class="fa-solid fa-eraser"></i>
+                                Limpar
+                            </button>
+
+                            <button type="submit" class="botao-salvar">
+                                <i class="fa-solid fa-plus"></i>
+                                Cadastrar conteúdo
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer-admin">
+    <p>© 2026 Aprov+ — Painel administrativo</p>
+</footer>
+
+<script src="./admin-painel.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulados - Aprov+</title>
+
+    <link rel="icon" type="image/png" href="./images/iconlogo.png">
+    <link rel="stylesheet" href="inicio.css">
+    <link rel="stylesheet" href="simulados.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="inicio.html" class="logo-link">
+        <img src="./images/iconlogo.png" class="logo" alt="Aprov+">
+    </a>
+
+    <nav class="menu">
+        <a href="inicio.html" class="menu-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Início</span>
+        </a>
+        <a href="materias.html" class="menu-item">
+            <i class="fa-solid fa-book"></i>
+            <span>Matérias</span>
+        </a>
+        <a href="banco.html" class="menu-item">
+            <i class="fa-solid fa-circle-question"></i>
+            <span>Banco de questões</span>
+        </a>
+        <a href="simulados.html" class="menu-item ativo">
+            <i class="fa-solid fa-clipboard"></i>
+            <span>Simulados</span>
+        </a>
+        <a href="flashcards.html" class="menu-item">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Flashcards</span>
+        </a>
+        <a href="agenda.html" class="menu-item">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Agenda</span>
+        </a>
+        <a href="redacao.html" class="menu-item">
+            <i class="fa-solid fa-pen"></i>
+            <span>Redação</span>
+        </a>
+        <a href="tri.html" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>TRI</span>
+        </a>
+        <a href="ia.html" class="menu-item menu-ia">
+            <span class="icone-ia">
+                <i class="fa-brands fa-openai"></i>
+                <b>1</b>
+            </span>
+            <span>IA</span>
+        </a>
+        <a href="perfil.html" class="menu-item">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>Perfil</span>
+        </a>
+    </nav>
+
+    <div class="usuario">
+        <div class="usuario-info">
+            <i class="fa-solid fa-circle-user"></i>
+            <div class="dados-usuario">
+                <strong id="nomeUsuario">Eduarda Massaro</strong>
+                <span>Estudante</span>
+            </div>
+        </div>
+
+        <button class="botao-sair" id="botaoSair">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+</header>
+
+<main class="conteudo-simulados">
+
+  
+    <section id="etapaSelecao" class="etapa-container ativo">
+        <div class="cabecalho-simulado text-center">
+            <h1>Simulados</h1>
+            <p>Escolha o tipo de simulado e comece quando estiver pronto</p>
+        </div>
+
+        <div class="grid-tipos">
+            <div class="card-opcao tipo-card ativo" data-tipo="completo">
+                <div class="icone-opcao"><i class="fa-solid fa-file-lines"></i></div>
+                <div>
+                    <h3>Simulado Completo</h3>
+                    <p>Todas as matérias</p>
+                </div>
+            </div>
+
+            <div class="card-opcao tipo-card" data-tipo="materia">
+                <div class="icone-opcao"><i class="fa-solid fa-chart-simple"></i></div>
+                <div>
+                    <h3>Por Matéria</h3>
+                    <p>Escolha uma disciplina</p>
+                </div>
+            </div>
+
+            <div class="card-opcao tipo-card" data-tipo="personalizado">
+                <div class="icone-opcao"><i class="fa-solid fa-sliders"></i></div>
+                <div>
+                    <h3>Personalizado</h3>
+                    <p>Você seleciona</p>
+                </div>
+            </div>
+        </div>
+
+       
+        <div id="boxSelecaoMateria" class="box-materia-container hidden">
+            <div class="subtitulo-box">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Escolha a matéria</span>
+            </div>
+            <div class="grid-tags-materias">
+                <button type="button" class="tag-materia-btn ativo" data-materia="Matemática">Matemática</button>
+                <button type="button" class="tag-materia-btn" data-materia="Português">Português</button>
+                <button type="button" class="tag-materia-btn" data-materia="História">História</button>
+                <button type="button" class="tag-materia-btn" data-materia="Geografia">Geografia</button>
+                <button type="button" class="tag-materia-btn" data-materia="Biologia">Biologia</button>
+                <button type="button" class="tag-materia-btn" data-materia="Física">Física</button>
+                <button type="button" class="tag-materia-btn" data-materia="Química">Química</button>
+                <button type="button" class="tag-materia-btn" data-materia="Literatura">Literatura</button>
+                <button type="button" class="tag-materia-btn" data-materia="Redação">Redação</button>
+                <button type="button" class="tag-materia-btn" data-materia="Filosofia">Filosofia</button>
+                <button type="button" class="tag-materia-btn" data-materia="Sociologia">Sociologia</button>
+                <button type="button" class="tag-materia-btn" data-materia="Inglês">Inglês</button>
+                <button type="button" class="tag-materia-btn" data-materia="Espanhol">Espanhol</button>
+            </div>
+        </div>
+
+        <div class="box-cronometro">
+            <div class="subtitulo-box">
+                <i class="fa-regular fa-clock"></i>
+                <span>Cronômetro</span>
+            </div>
+            <div class="grid-cronometro">
+                <div class="card-opcao crono-card ativo" data-crono="com">
+                    <i class="fa-solid fa-stopwatch icone-crono"></i>
+                    <div>
+                        <strong>Com cronômetro</strong>
+                        <span>Tempo oficial</span>
+                    </div>
+                </div>
+                <div class="card-opcao crono-card" data-crono="sem">
+                    <i class="fa-regular fa-clock icone-crono"></i>
+                    <div>
+                        <strong>Sem cronômetro</strong>
+                        <span>No seu ritmo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button id="btnIniciarSimulado" class="btn-primary btn-iniciar">
+            Iniciar simulado <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </section>
+
+    <!-- ETAPA 2: QUESTÕES -->
+    <section id="etapaQuestoes" class="etapa-container">
+        <div class="topo-questao">
+            <div>
+                <h2 id="tituloSimuladoAtual">Simulado completo</h2>
+                <span id="contadorQuestoes">Questão 1 de 8</span>
+            </div>
+            <div class="topo-direita">
+                <button id="btnFinalizar" class="btn-finalizar-top">Finalizar</button>
+                <div class="info-status-topo">
+                    <span id="exibicaoCronometro" class="badge-cronometro hidden">00:00</span>
+                    <span id="statusRespondidas">0 respondidas</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="barra-progresso-container">
+            <div id="barraProgressoQuestoes" class="barra-progresso-fill"></div>
+        </div>
+
+        <div class="card-questao">
+            <div class="tags-questao">
+                <span id="tagMateria" class="tag tag-materia">Matemática</span>
+                <span id="tagDificuldade" class="tag tag-dificuldade">fácil</span>
+            </div>
+
+            <h3 id="textoPergunta" class="pergunta-texto">Carregando...</h3>
+
+            <div id="containerAlternativas" class="lista-alternativas"></div>
+
+            <div class="rodape-questao">
+                <button id="btnRevisao" class="btn-revisao">
+                    <i class="fa-regular fa-bookmark"></i> Marcar revisão
+                </button>
+                <div class="acoes-navegacao">
+                    <button id="btnAnterior" class="btn-secundario" disabled>
+                        <i class="fa-solid fa-arrow-left"></i> Anterior
+                    </button>
+                    <button id="btnProxima" class="btn-primary-small">
+                        Próxima <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ETAPA 3: RESULTADO -->
+    <section id="etapaResultado" class="etapa-container">
+        <div class="card-pontuacao">
+            <div class="icone-trofeu"><i class="fa-solid fa-trophy"></i></div>
+            <h2>Simulado concluído!</h2>
+            <div id="pontuacaoTotal" class="pontos-numero">0</div>
+            <p>de 1000 pontos</p>
+        </div>
+
+        <div class="grid-resumo-stats">
+            <div class="card-stat">
+                <i class="fa-regular fa-circle-check icone-stat icone-acertos"></i>
+                <strong id="statAcertos">0</strong>
+                <span>Acertos</span>
+            </div>
+            <div class="card-stat">
+                <i class="fa-regular fa-circle-xmark icone-stat icone-erros"></i>
+                <strong id="statErros">0</strong>
+                <span>Erros</span>
+            </div>
+            <div class="card-stat">
+                <i class="fa-regular fa-clock icone-stat icone-tempo"></i>
+                <strong id="statTempo">00:00</strong>
+                <span>Tempo gasto</span>
+            </div>
+            <div class="card-stat">
+                <i class="fa-solid fa-chart-column icone-stat icone-porcentagem"></i>
+                <strong id="statPorcentagem">0%</strong>
+                <span>Aproveitamento</span>
+            </div>
+        </div>
+
+        <div class="card-materias-stats">
+            <div class="cabecalho-materias">
+                <i class="fa-solid fa-chart-simple"></i>
+                <h3>Estatísticas por matéria</h3>
+            </div>
+            <div id="containerStatsMaterias" class="lista-stats-materias"></div>
+        </div>
+
+        <div class="card-correcao-container">
+            <div class="cabecalho-correcao">
+                <i class="fa-regular fa-file-lines"></i>
+                <h3>Correção completa</h3>
+            </div>
+            <div id="containerCorrecao" class="lista-correcoes"></div>
+        </div>
+
+        <div class="acoes-finais">
+            <button id="btnNovoSimulado" class="btn-primary">
+                <i class="fa-solid fa-rotate-right"></i> Novo simulado
+            </button>
+            <a href="inicio.html" class="btn-secundario btn-inicio-link">
+                <i class="fa-solid fa-arrow-left"></i> Início
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<script src="simulados.js"></script>
+</body>
+</html>

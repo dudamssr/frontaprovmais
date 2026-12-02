@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Questões | Aprov+</title>
+
+    <link rel="icon" type="image/png" href="./images/iconlogo.png">
+    <link rel="stylesheet" href="inicio.css">
+    <link rel="stylesheet" href="banco.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="inicio.html" class="logo-link">
+        <img src="./images/iconlogo.png" class="logo" alt="Aprov+">
+    </a>
+
+    <nav class="menu">
+        <a href="inicio.html" class="menu-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Início</span>
+        </a>
+
+        <a href="materias.html" class="menu-item">
+            <i class="fa-solid fa-book"></i>
+            <span>Matérias</span>
+        </a>
+
+        <a href="banco.html" class="menu-item ativo">
+            <i class="fa-solid fa-circle-question"></i>
+            <span>Banco de questões</span>
+        </a>
+
+        <a href="simulados.html" class="menu-item">
+            <i class="fa-solid fa-clipboard"></i>
+            <span>Simulados</span>
+        </a>
+
+        <a href="flashcards.html" class="menu-item">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Flashcards</span>
+        </a>
+
+        <a href="agenda.html" class="menu-item" aria-label="Agenda">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Agenda</span>
+        </a>
+
+        <a href="redacao.html" class="menu-item" aria-label="Redação">
+            <i class="fa-solid fa-pen"></i>
+            <span>Redação</span>
+        </a>
+
+        <a href="tri.html" class="menu-item" aria-label="TRI">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>TRI</span>
+        </a>
+
+        <a href="ia.html" class="menu-item menu-ia" aria-label="Inteligência artificial">
+            <span class="icone-ia">
+                <i class="fa-brands fa-openai"></i>
+                <b>1</b>
+            </span>
+            <span>IA</span>
+        </a>
+
+        <a href="perfil.html" class="menu-item">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>Perfil</span>
+        </a>
+    </nav>
+
+    <div class="usuario">
+        <div class="usuario-info">
+            <i class="fa-solid fa-circle-user"></i>
+            <div class="dados-usuario">
+                <strong id="nomeUsuario">Usuário</strong>
+                <span>Estudante</span>
+            </div>
+        </div>
+
+        <button class="botao-sair" id="botaoSair" title="Sair">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+</header>
+
+<main class="conteudo banco-container">
+
+    <section class="banco-intro">
+        <div>
+            <span class="etiqueta">PRATIQUE E EVOLUA</span>
+            <h1>Banco de questões</h1>
+            <p>Encontre questões, teste seus conhecimentos e acompanhe sua evolução.</p>
+        </div>
+
+        <div class="banco-intro-icone">
+            <i class="fa-solid fa-book-open-reader"></i>
+        </div>
+    </section>
+
+    <section class="resumo-banco">
+        <article class="resumo-item">
+            <div class="resumo-icone azul">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div>
+                <span>Questões disponíveis</span>
+                <strong id="totalQuestoes">—</strong>
+            </div>
+        </article>
+
+        <article class="resumo-item">
+            <div class="resumo-icone verde">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+                <span>Respondidas</span>
+                <strong id="totalRespondidas">0</strong>
+            </div>
+        </article>
+
+        <article class="resumo-item">
+            <div class="resumo-icone amarelo">
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <div>
+                <span>Favoritas</span>
+                <strong id="totalFavoritas">0</strong>
+            </div>
+        </article>
+
+        <article class="resumo-item">
+            <div class="resumo-icone rosa">
+                <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <div>
+                <span>Taxa de acertos</span>
+                <strong id="taxaAcertos">0%</strong>
+            </div>
+        </article>
+    </section>
+
+    <section class="ferramentas-banco">
+        <div class="ferramentas-titulo">
+            <div>
+                <span class="titulo-pequeno">SEU TREINO</span>
+                <h2>Encontre sua próxima questão</h2>
+            </div>
+
+            <button id="botaoAtualizar" class="atualizar-banco" title="Atualizar">
+                <i class="fa-solid fa-rotate"></i>
+            </button>
+        </div>
+
+        <div class="busca-banco">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="busca" type="search" placeholder="Buscar por questão, matéria ou conteúdo...">
+        </div>
+
+        <div class="filtros-banco">
+            <label>
+                Matéria
+                <select id="filtroMateria">
+                    <option value="">Todas as matérias</option>
+                </select>
+            </label>
+
+            <label>
+                Dificuldade
+                <select id="filtroDificuldade">
+                    <option value="">Todas</option>
+                    <option value="fácil">Fácil</option>
+                    <option value="médio">Médio</option>
+                    <option value="difícil">Difícil</option>
+                </select>
+            </label>
+
+            <label>
+                Ano
+                <select id="filtroAno">
+                    <option value="">Todos os anos</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="abas-banco">
+            <button class="aba ativa" data-tipo="todas">
+                Todas <span id="contagemTodas">0</span>
+            </button>
+            <button class="aba" data-tipo="favoritas">Favoritas</button>
+            <button class="aba" data-tipo="erradas">Erradas</button>
+            <button class="aba" data-tipo="respondidas">Respondidas</button>
+        </div>
+    </section>
+
+    <section class="questoes-area">
+        <div class="questoes-titulo">
+            <div>
+                <span class="titulo-pequeno">LISTA DE EXERCÍCIOS</span>
+                <h2>Questões para praticar</h2>
+            </div>
+            <span id="quantidade" class="contador-questoes">Carregando...</span>
+        </div>
+
+        <div id="mensagem" class="mensagem" role="status" aria-live="polite"></div>
+        <div id="listaQuestoes" class="lista-questoes"></div>
+    </section>
+
+</main>
+
+<footer class="rodape-banco">
+    <span>Aprov+ · Seu esforço de hoje constrói sua aprovação.</span>
+</footer>
+
+<script src="banco.js"></script>
+</body>
+</html>

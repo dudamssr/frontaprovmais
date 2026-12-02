@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agenda | Aprov+</title>
+
+    <link rel="icon" type="image/png" href="./images/iconlogo.png">
+    <link rel="stylesheet" href="agenda.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="inicio.html" class="logo-link">
+        <img src="./images/iconlogo.png" class="logo" alt="Aprov+">
+    </a>
+
+    <nav class="menu">
+        <a href="inicio.html" class="menu-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Início</span>
+        </a>
+
+        <a href="materias.html" class="menu-item">
+            <i class="fa-solid fa-book"></i>
+            <span>Matérias</span>
+        </a>
+
+        <a href="banco.html" class="menu-item">
+            <i class="fa-solid fa-circle-question"></i>
+            <span>Banco de questões</span>
+        </a>
+
+        <a href="simulados.html" class="menu-item">
+            <i class="fa-solid fa-clipboard"></i>
+            <span>Simulados</span>
+        </a>
+
+        <a href="flashcards.html" class="menu-item">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Flashcards</span>
+        </a>
+
+        <a href="agenda.html" class="menu-item ativo">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Agenda</span>
+        </a>
+
+        <a href="redacao.html" class="menu-item">
+            <i class="fa-solid fa-pen"></i>
+            <span>Redação</span>
+        </a>
+
+        <a href="tri.html" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>TRI</span>
+        </a>
+
+        <a href="ia.html" class="menu-item menu-ia">
+            <span class="icone-ia">
+                <i class="fa-brands fa-openai"></i>
+                <b>1</b>
+            </span>
+            <span>IA</span>
+        </a>
+
+        <a href="perfil.html" class="menu-item">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>Perfil</span>
+        </a>
+    </nav>
+
+    <div class="usuario">
+        <div class="usuario-info">
+            <i class="fa-solid fa-circle-user"></i>
+
+            <div class="dados-usuario">
+                <strong id="nomeUsuario">Usuário</strong>
+                <span>Estudante</span>
+            </div>
+        </div>
+
+        <button class="botao-sair" id="botaoSair" title="Sair">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+</header>
+
+<main class="conteudo">
+
+    <section class="cabecalho-pagina">
+        <div class="texto-cabecalho">
+            <span class="etiqueta">ORGANIZE SUA ROTINA</span>
+            <h1>Agenda de Estudos</h1>
+            <p>Organize suas tarefas, metas e horários.</p>
+        </div>
+
+        <div class="icone-pagina">
+            <i class="fa-solid fa-calendar-days"></i>
+        </div>
+
+        <button class="botao-principal" id="novaTarefa" type="button">
+            <i class="fa-solid fa-plus"></i>
+            Nova tarefa
+        </button>
+    </section>
+
+    <section class="card checklist-card">
+        <div class="cabecalho-card">
+            <div class="titulo-com-icone">
+                <div class="icone-card">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+
+                <div>
+                    <h2>Checklist de hoje</h2>
+                    <p id="resumoChecklist">Acompanhe suas tarefas do dia.</p>
+                </div>
+            </div>
+
+            <span class="contador" id="contadorTarefas">0 tarefas</span>
+        </div>
+
+        <div id="checklist" class="checklist">
+            <div class="estado-vazio">
+                <i class="fa-regular fa-calendar-check"></i>
+                <strong>Nenhuma tarefa para hoje.</strong>
+                <span>Adicione uma!</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="seletor-calendario">
+        <button class="botao-visualizacao ativo" data-visualizacao="semana">
+            <i class="fa-solid fa-calendar-week"></i>
+            Calendário semanal
+        </button>
+
+        <button class="botao-visualizacao" data-visualizacao="mes">
+            <i class="fa-regular fa-calendar"></i>
+            Calendário mensal
+        </button>
+    </section>
+
+    <section class="card calendario-card">
+        <div class="cabecalho-calendario">
+            <div>
+                <span class="titulo-pequeno" id="etiquetaCalendario">SUA ROTINA</span>
+                <h2 id="tituloCalendario">Semana</h2>
+                <p id="periodoCalendario"></p>
+            </div>
+
+            <div class="navegacao-calendario">
+                <button id="anterior" aria-label="Período anterior">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <button id="hoje">Hoje</button>
+
+                <button id="proximo" aria-label="Próximo período">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="calendarioSemana" class="calendario-semana"></div>
+        <div id="calendarioMes" class="calendario-mes oculto"></div>
+
+        <div class="legenda-calendario">
+            <span>
+                <i class="legenda-ponto"></i>
+                Dia selecionado
+            </span>
+
+            <span>
+                <i class="legenda-ponto tarefa-ponto"></i>
+                Dia com tarefas
+            </span>
+        </div>
+    </section>
+
+</main>
+
+<div class="modal-fundo oculto" id="modalFundo">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+
+        <div class="modal-cabecalho">
+            <div>
+                <span class="titulo-pequeno">SUA ORGANIZAÇÃO</span>
+                <h2 id="tituloModal">Nova tarefa</h2>
+            </div>
+
+            <button type="button" id="fecharModal" class="fechar-modal" aria-label="Fechar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="formTarefa">
+
+            <label for="tituloTarefa">Nome da tarefa</label>
+            <input
+                id="tituloTarefa"
+                name="titulo"
+                type="text"
+                placeholder="Ex.: Estudar Matemática"
+                required
+                maxlength="150"
+            >
+
+            <div class="campos-duplos">
+                <div>
+                    <label for="dataTarefa">Data</label>
+                    <input
+                        id="dataTarefa"
+                        name="data"
+                        type="date"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="horarioTarefa">Horário</label>
+                    <input
+                        id="horarioTarefa"
+                        name="horario"
+                        type="time"
+                    >
+                </div>
+            </div>
+
+            <label for="materiaTarefa">Matéria</label>
+            <select id="materiaTarefa" name="materia">
+                <option value="">Selecione uma matéria</option>
+                <option>Matemática</option>
+                <option>Biologia</option>
+                <option>Física</option>
+                <option>Química</option>
+                <option>Português</option>
+                <option>Literatura</option>
+                <option>História</option>
+                <option>Geografia</option>
+                <option>Filosofia</option>
+                <option>Sociologia</option>
+                <option>Inglês</option>
+                <option>Redação</option>
+                <option>Outros</option>
+            </select>
+
+            <div class="campos-duplos">
+                <div>
+                    <label for="tipoTarefa">Tipo</label>
+                    <select id="tipoTarefa" name="tipo">
+                        <option value="Estudo">Estudo</option>
+                        <option value="Revisão">Revisão</option>
+                        <option value="Exercícios">Exercícios</option>
+                        <option value="Simulado">Simulado</option>
+                        <option value="Redação">Redação</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="prioridadeTarefa">Prioridade</label>
+                    <select id="prioridadeTarefa" name="prioridade">
+                        <option value="Normal">Normal</option>
+                        <option value="Alta">Alta</option>
+                        <option value="Baixa">Baixa</option>
+                    </select>
+                </div>
+            </div>
+
+            <p class="mensagem-formulario" id="mensagemFormulario"></p>
+
+            <div class="botoes-modal">
+                <button type="button" class="botao-secundario" id="cancelarModal">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="botao-principal" id="salvarTarefa">
+                    Salvar tarefa
+                </button>
+            </div>
+
+        </form>
+    </section>
+</div>
+
+<script src="agenda.js"></script>
+
+</body>
+</html>
